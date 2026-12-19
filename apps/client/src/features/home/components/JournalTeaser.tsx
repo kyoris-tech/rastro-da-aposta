@@ -9,7 +9,7 @@ function JournalTeaserComponent() {
   return (
     <section id={HOME_SECTION_IDS.journal} aria-labelledby={TITLE_ID}>
       <Container className="pb-24 md:pb-32">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-border bg-surface p-7 sm:px-12 sm:py-11">
+        <div className="reveal flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-border bg-surface p-7 sm:px-12 sm:py-11">
           <div className="min-w-0 flex-[1_1_480px]">
             <Eyebrow tone="signal" className="mb-2.5">
               {JOURNAL_LABELS.eyebrow}

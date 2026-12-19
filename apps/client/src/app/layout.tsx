@@ -6,7 +6,14 @@ import { themeInitScript } from '@rastro/ui';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { PillNav } from '@/components/layout/pill-nav/PillNav';
-import { MAIN_CONTENT_ID, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_URL, THEME_COLORS } from '@/config/site';
+import {
+  MAIN_CONTENT_ID,
+  SITE_DESCRIPTION,
+  SITE_LOCALE,
+  SITE_NAME,
+  SITE_URL,
+  THEME_COLORS,
+} from '@/config/site';
 import '@/lib/fonts';
 import './globals.css';
 
@@ -34,7 +41,11 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
       </head>
       <body>
         <SkipLink />

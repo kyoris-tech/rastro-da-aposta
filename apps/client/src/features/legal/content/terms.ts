@@ -2,7 +2,8 @@ import type { LegalDocument } from '../types';
 
 export const TERMS_OF_USE: LegalDocument = {
   title: 'Termos de Uso',
-  description: 'As regras para usar o Rastro da Aposta: o que o serviço faz, o que não faz e as responsabilidades de cada um.',
+  description:
+    'As regras para usar o Rastro da Aposta: o que o serviço faz, o que não faz e as responsabilidades de cada um.',
   updatedAt: '2026-12-19',
   draft: true,
   sections: [
@@ -10,7 +11,9 @@ export const TERMS_OF_USE: LegalDocument = {
       id: 'o-que-e',
       title: 'O que é o Rastro e quem o oferece',
       blocks: [
-        { p: 'Ao usar o Rastro da Aposta, você concorda com estes termos e com a Política de Privacidade. Se não concordar, não use o serviço.' },
+        {
+          p: 'Ao usar o Rastro da Aposta, você concorda com estes termos e com a Política de Privacidade. Se não concordar, não use o serviço.',
+        },
         {
           ul: [
             '**Quem oferece:** Kyoris Tech, CNPJ [CNPJ], com sede em [endereço].',
@@ -43,7 +46,9 @@ export const TERMS_OF_USE: LegalDocument = {
             'guardar o protocolo e o código de acesso, que só você tem.',
           ],
         },
-        { p: 'Denúncia falsa feita de propósito pode ser crime de denunciação caluniosa (art. 339 do Código Penal) e gerar responsabilidade civil.' },
+        {
+          p: 'Denúncia falsa feita de propósito pode ser crime de denunciação caluniosa (art. 339 do Código Penal) e gerar responsabilidade civil.',
+        },
         { h3: 'Não é permitido' },
         {
           ul: [
@@ -61,7 +66,9 @@ export const TERMS_OF_USE: LegalDocument = {
       id: 'conteudo-e-ia',
       title: 'Conteúdo enviado, inteligência artificial e direitos autorais',
       blocks: [
-        { p: 'O que você envia continua sendo seu. Você só autoriza o Rastro a usar esse conteúdo para prestar o serviço.' },
+        {
+          p: 'O que você envia continua sendo seu. Você só autoriza o Rastro a usar esse conteúdo para prestar o serviço.',
+        },
         {
           ul: [
             'Ao enviar relato e prints, você autoriza a Kyoris Tech, de forma gratuita e não exclusiva, a guardá-los, processá-los e organizá-los para montar a denúncia, gerar o PDF e manter o acompanhamento, pelos prazos da Política de Privacidade.',
@@ -77,14 +84,18 @@ export const TERMS_OF_USE: LegalDocument = {
           ],
         },
         { h3: 'Sobre o site' },
-        { p: 'A marca Rastro da Aposta, a identidade visual, os textos dos guias e o código do site pertencem à Kyoris Tech. Você pode compartilhar os guias citando a fonte, mas não pode copiar o site ou usar a marca como se fosse sua.' },
+        {
+          p: 'A marca Rastro da Aposta, a identidade visual, os textos dos guias e o código do site pertencem à Kyoris Tech. Você pode compartilhar os guias citando a fonte, mas não pode copiar o site ou usar a marca como se fosse sua.',
+        },
       ],
     },
     {
       id: 'disponibilidade',
       title: 'Disponibilidade, responsabilidade e suspensão',
       blocks: [
-        { p: 'Trabalhamos para manter o Rastro no ar e correto, mas ele é oferecido como está, sem garantia de funcionamento contínuo.' },
+        {
+          p: 'Trabalhamos para manter o Rastro no ar e correto, mas ele é oferecido como está, sem garantia de funcionamento contínuo.',
+        },
         {
           ul: [
             'O site pode ficar fora do ar para manutenção, por falha de fornecedores ou por ataques. Quando possível, avisaremos antes.',
@@ -94,7 +105,9 @@ export const TERMS_OF_USE: LegalDocument = {
           ],
         },
         { h3: 'Suspensão e remoção' },
-        { p: 'Podemos recusar, marcar como inválida ou apagar uma denúncia, e bloquear o acesso de quem a enviou, quando houver sinal claro de:' },
+        {
+          p: 'Podemos recusar, marcar como inválida ou apagar uma denúncia, e bloquear o acesso de quem a enviou, quando houver sinal claro de:',
+        },
         {
           ul: [
             'denúncia falsa, abusiva ou repetida em massa;',
@@ -102,34 +115,46 @@ export const TERMS_OF_USE: LegalDocument = {
             'ordem judicial ou pedido legítimo de autoridade.',
           ],
         },
-        { p: 'A decisão fica registrada com o motivo. Se você discordar, pode pedir revisão pelo e-mail de contato.' },
+        {
+          p: 'A decisão fica registrada com o motivo. Se você discordar, pode pedir revisão pelo e-mail de contato.',
+        },
       ],
     },
     {
       id: 'citados',
       title: 'Pedidos de quem foi citado',
       blocks: [
-        { p: 'Quem mantém um perfil ou site citado numa denúncia pode pedir acesso aos dados, correção ou se opor ao tratamento, como explica a Política de Privacidade. Para proteger quem denuncia, não revelamos a autoria de nenhuma denúncia, salvo ordem judicial.' },
+        {
+          p: 'Quem mantém um perfil ou site citado numa denúncia pode pedir acesso aos dados, correção ou se opor ao tratamento, como explica a Política de Privacidade. Para proteger quem denuncia, não revelamos a autoria de nenhuma denúncia, salvo ordem judicial.',
+        },
       ],
     },
     {
       id: 'mudancas',
       title: 'Mudanças nestes termos',
       blocks: [
-        { p: 'Podemos atualizar estes termos para refletir mudanças no serviço ou na lei. Mudanças importantes serão avisadas no site com antecedência, e a data no topo será atualizada. Continuar usando o Rastro depois disso significa aceitar a nova versão.' },
+        {
+          p: 'Podemos atualizar estes termos para refletir mudanças no serviço ou na lei. Mudanças importantes serão avisadas no site com antecedência, e a data no topo será atualizada. Continuar usando o Rastro depois disso significa aceitar a nova versão.',
+        },
       ],
     },
     {
       id: 'lei-e-foro',
       title: 'Lei aplicável e foro',
       blocks: [
-        { p: 'Estes termos seguem a lei brasileira. Eventuais disputas serão resolvidas no foro do seu domicílio, como prevê o Código de Defesa do Consumidor, ou, quando ele não se aplicar, no foro de [cidade da sede], São Paulo.' },
+        {
+          p: 'Estes termos seguem a lei brasileira. Eventuais disputas serão resolvidas no foro do seu domicílio, como prevê o Código de Defesa do Consumidor, ou, quando ele não se aplicar, no foro de [cidade da sede], São Paulo.',
+        },
       ],
     },
     {
       id: 'contato',
       title: 'Contato',
-      blocks: [{ p: 'Dúvidas sobre estes termos: [e-mail de contato]. Assuntos de dados pessoais: [e-mail do encarregado].' }],
+      blocks: [
+        {
+          p: 'Dúvidas sobre estes termos: [e-mail de contato]. Assuntos de dados pessoais: [e-mail do encarregado].',
+        },
+      ],
     },
   ],
 };

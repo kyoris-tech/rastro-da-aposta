@@ -23,7 +23,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 function BadgeComponent({ tone = 'neutral', shape = 'chip', className, ...props }: BadgeProps) {
   return (
     <span
-      className={cn('inline-flex items-center gap-2 text-sm font-medium', TONE_CLASSES[tone], SHAPE_CLASSES[shape], className)}
+      className={cn(
+        'inline-flex items-center gap-2 text-sm font-medium',
+        TONE_CLASSES[tone],
+        SHAPE_CLASSES[shape],
+        className,
+      )}
       {...props}
     />
   );

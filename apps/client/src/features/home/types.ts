@@ -1,6 +1,4 @@
-export type CategoryIconName = 'person' | 'globe' | 'chat' | 'wallet' | 'alert' | 'shield';
-
-export type CategoryTone = 'primary' | 'signal';
+import type { CategoryIconName, CategoryTone } from '@/components/category/category-visuals';
 
 export interface HomeCategory {
   slug: string;

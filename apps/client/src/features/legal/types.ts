@@ -3,7 +3,8 @@ export interface LegalTableData {
   rows: string[][];
 }
 
-export type LegalBlock = { p: string } | { h3: string } | { ul: string[] } | { table: LegalTableData };
+export type LegalBlock =
+  { p: string } | { h3: string } | { ul: string[] } | { table: LegalTableData };
 
 export interface LegalSection {
   id: string;

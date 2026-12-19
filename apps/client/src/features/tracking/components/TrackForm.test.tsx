@@ -9,12 +9,18 @@ const VALID_PROTOCOL = 'RP-7K2M-9QXD';
 const VALID_ACCESS_CODE = 'codigo-seguro-123';
 
 function mockFetch(response: Partial<Response> | Error) {
-  const fetchMock = vi.fn(() => (response instanceof Error ? Promise.reject(response) : Promise.resolve(response as Response)));
+  const fetchMock = vi.fn(() =>
+    response instanceof Error ? Promise.reject(response) : Promise.resolve(response as Response),
+  );
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }
 
-async function fillAndSubmit(user: ReturnType<typeof renderUi>['user'], protocol: string, accessCode: string) {
+async function fillAndSubmit(
+  user: ReturnType<typeof renderUi>['user'],
+  protocol: string,
+  accessCode: string,
+) {
   if (protocol) {
     await user.type(screen.getByLabelText('Protocolo'), protocol);
   }
@@ -34,7 +40,9 @@ describe('TrackForm', () => {
     const { user } = renderUi(<TrackForm />);
     await fillAndSubmit(user, 'errado', VALID_ACCESS_CODE);
 
-    expect(screen.getByLabelText('Protocolo')).toHaveAccessibleDescription(TRACK_FIELD_ERRORS.protocol);
+    expect(screen.getByLabelText('Protocolo')).toHaveAccessibleDescription(
+      TRACK_FIELD_ERRORS.protocol,
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -44,7 +52,10 @@ describe('TrackForm', () => {
     const { user } = renderUi(<TrackForm onSuccess={onSuccess} />);
     await fillAndSubmit(user, VALID_PROTOCOL, VALID_ACCESS_CODE);
 
-    expect(fetchMock).toHaveBeenCalledWith(TRACKING_SESSION_ENDPOINT, expect.objectContaining({ method: 'POST' }));
+    expect(fetchMock).toHaveBeenCalledWith(
+      TRACKING_SESSION_ENDPOINT,
+      expect.objectContaining({ method: 'POST' }),
+    );
     expect(TRACKING_SESSION_ENDPOINT).not.toContain(VALID_ACCESS_CODE);
     expect(onSuccess).toHaveBeenCalledTimes(1);
   });

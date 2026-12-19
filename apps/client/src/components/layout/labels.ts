@@ -11,7 +11,8 @@ export const LAYOUT_LABELS = {
   closeMenu: 'Fechar menu',
   footer: {
     copyright: (year: number) => `© ${year} Rastro da Aposta`,
-    disclaimer: 'Iniciativa independente da Kyoris Tech. Não é canal oficial do governo e não substitui o Fala.BR.',
+    disclaimer:
+      'Iniciativa independente da Kyoris Tech. Não é canal oficial do governo e não substitui o Fala.BR.',
     supportBefore: 'Precisa de apoio emocional? Ligue ',
     supportLink: '188 (CVV)',
     supportAfter: ', gratuito e 24 horas.',

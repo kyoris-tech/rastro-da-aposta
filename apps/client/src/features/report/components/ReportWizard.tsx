@@ -1,0 +1,95 @@
+'use client';
+
+import { useCallback, useState } from 'react';
+
+import { useReportWizard } from '../hooks/use-report-wizard';
+import type { ReportCatalog, ReportStep } from '../types';
+import { CategoryStep } from './CategoryStep';
+import { NotGamblingNotice } from './NotGamblingNotice';
+import { SendStep } from './SendStep';
+import { StepIndicator } from './StepIndicator';
+import { TargetsStep } from './TargetsStep';
+
+const STEP_POSITION: Record<ReportStep, number> = {
+  category: 0,
+  'not-gambling': 0,
+  targets: 1,
+  review: 2,
+};
+
+export interface ReportWizardProps {
+  catalog: ReportCatalog;
+  initialCategory: string | null;
+  turnstileSiteKey?: string | null;
+}
+
+export function ReportWizard({
+  catalog,
+  initialCategory,
+  turnstileSiteKey = null,
+}: ReportWizardProps) {
+  const { categories, channels, rule } = catalog;
+  const { state, clientRef, chooseCategory, submitTargets, goTo } =
+    useReportWizard(initialCategory);
+  const [navigated, setNavigated] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const markVerified = useCallback(() => setVerified(true), []);
+
+  const navigate = useCallback(
+    (step: ReportStep) => {
+      setNavigated(true);
+      goTo(step);
+    },
+    [goTo],
+  );
+
+  const onChooseCategory = useCallback(
+    (slug: string) => {
+      setNavigated(true);
+      chooseCategory(slug);
+    },
+    [chooseCategory],
+  );
+
+  const category = categories.find((item) => item.slug === state.categorySlug) ?? null;
+
+  return (
+    <div className="flex flex-col gap-5 sm:gap-6">
+      <StepIndicator current={STEP_POSITION[state.step]} />
+      <div key={state.step} className="animate-step-in">
+        {state.step === 'category' ? (
+          <CategoryStep
+            categories={categories}
+            selected={state.categorySlug}
+            autoFocus={navigated}
+            onChoose={onChooseCategory}
+          />
+        ) : null}
+        {state.step === 'not-gambling' ? (
+          <NotGamblingNotice onChooseAgain={() => navigate('category')} />
+        ) : null}
+        {state.step === 'targets' ? (
+          <TargetsStep
+            initial={state.targets}
+            onBack={() => navigate('category')}
+            onValid={submitTargets}
+          />
+        ) : null}
+        {state.step === 'review' && state.targets && category ? (
+          <SendStep
+            clientRef={clientRef}
+            turnstileSiteKey={turnstileSiteKey}
+            verified={verified}
+            onVerified={markVerified}
+            category={category}
+            targets={state.targets}
+            channels={channels}
+            rule={rule}
+            onEditCategory={() => navigate('category')}
+            onEditTargets={() => navigate('targets')}
+          />
+        ) : null}
+      </div>
+    </div>
+  );
+}

@@ -12,7 +12,10 @@ const HTTP_FORBIDDEN = 403;
 export function proxy(request: NextRequest) {
   const { pathname, origin } = request.nextUrl;
 
-  if (pathname.startsWith(BFF_PREFIX) && isCrossSiteMutation(request.method, request.headers, origin)) {
+  if (
+    pathname.startsWith(BFF_PREFIX) &&
+    isCrossSiteMutation(request.method, request.headers, origin)
+  ) {
     return new NextResponse(null, { status: HTTP_FORBIDDEN });
   }
 

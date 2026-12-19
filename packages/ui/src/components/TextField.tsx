@@ -6,10 +6,21 @@ export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   hint?: ReactNode;
   error?: ReactNode;
   mono?: boolean;
+  hideLabel?: boolean;
   wrapperClassName?: string;
 }
 
-function TextFieldComponent({ label, hint, error, mono, id, className, wrapperClassName, ...props }: TextFieldProps) {
+function TextFieldComponent({
+  label,
+  hint,
+  error,
+  mono,
+  hideLabel,
+  id,
+  className,
+  wrapperClassName,
+  ...props
+}: TextFieldProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const hintId = hint ? `${inputId}-hint` : undefined;
@@ -18,7 +29,7 @@ function TextFieldComponent({ label, hint, error, mono, id, className, wrapperCl
 
   return (
     <div className={cn('flex flex-col gap-1.5', wrapperClassName)}>
-      <label htmlFor={inputId} className="text-[15px] font-medium">
+      <label htmlFor={inputId} className={cn('text-[15px] font-medium', hideLabel && 'sr-only')}>
         {label}
       </label>
       <input
@@ -26,7 +37,7 @@ function TextFieldComponent({ label, hint, error, mono, id, className, wrapperCl
         aria-describedby={describedBy}
         aria-invalid={error ? true : undefined}
         className={cn(
-          'h-target-lg w-full rounded-md border bg-surface px-3.5 text-base text-ink placeholder:text-muted/80',
+          'h-target-lg w-full rounded-md border bg-surface px-3.5 text-base text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-muted/80 hover:border-muted/60',
           error ? 'border-signal' : 'border-border',
           mono && 'font-mono',
           className,
@@ -39,7 +50,7 @@ function TextFieldComponent({ label, hint, error, mono, id, className, wrapperCl
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="m-0 text-sm font-medium text-signal-strong">
+        <p id={errorId} className="m-0 animate-fade-in text-sm font-medium text-signal-strong">
           {error}
         </p>
       ) : null}

@@ -2,7 +2,8 @@ import type { LegalDocument } from '../types';
 
 export const PRIVACY_POLICY: LegalDocument = {
   title: 'Política de Privacidade',
-  description: 'Quais dados o Rastro da Aposta trata, para quê, por quanto tempo e como exercer seus direitos.',
+  description:
+    'Quais dados o Rastro da Aposta trata, para quê, por quanto tempo e como exercer seus direitos.',
   updatedAt: '2026-12-19',
   draft: true,
   sections: [
@@ -10,7 +11,9 @@ export const PRIVACY_POLICY: LegalDocument = {
       id: 'quem-somos',
       title: 'Quem somos e a quem esta política se aplica',
       blocks: [
-        { p: 'O Rastro da Aposta guarda o mínimo de dados necessário para você montar, enviar e acompanhar uma denúncia sobre publicidade de apostas. Não pedimos cadastro, nome ou CPF para usar o serviço.' },
+        {
+          p: 'O Rastro da Aposta guarda o mínimo de dados necessário para você montar, enviar e acompanhar uma denúncia sobre publicidade de apostas. Não pedimos cadastro, nome ou CPF para usar o serviço.',
+        },
         {
           ul: [
             '**Controladora:** Kyoris Tech, CNPJ [CNPJ], com sede em [endereço]. É quem decide como os dados são tratados e responde por eles.',
@@ -18,14 +21,18 @@ export const PRIVACY_POLICY: LegalDocument = {
             '**Onde vale:** no site rastrodaaposta.com.br e em tudo o que ele oferece: montar a denúncia, gerar o pacote para os canais oficiais e acompanhar pelo protocolo.',
           ],
         },
-        { p: 'O Rastro é uma iniciativa independente. Não é canal oficial do governo e não substitui o Fala.BR. Quando você envia a denúncia ao Fala.BR ou a outro órgão, o tratamento feito por esse órgão segue a política dele.' },
+        {
+          p: 'O Rastro é uma iniciativa independente. Não é canal oficial do governo e não substitui o Fala.BR. Quando você envia a denúncia ao Fala.BR ou a outro órgão, o tratamento feito por esse órgão segue a política dele.',
+        },
       ],
     },
     {
       id: 'dados',
       title: 'Dados que tratamos',
       blocks: [
-        { p: 'Tratamos três grupos de dados: os que você envia ao denunciar, os dos perfis e sites citados e os registros técnicos de segurança.' },
+        {
+          p: 'Tratamos três grupos de dados: os que você envia ao denunciar, os dos perfis e sites citados e os registros técnicos de segurança.',
+        },
         { h3: 'De quem denuncia' },
         {
           ul: [
@@ -36,7 +43,9 @@ export const PRIVACY_POLICY: LegalDocument = {
             'E-mail, só se você quiser receber lembretes ou recuperar o código. Ele fica cifrado.',
           ],
         },
-        { p: 'Não pedimos seus documentos, telefone ou endereço, e pedimos que você não os inclua no relato. Se o seu nome ou foto aparecer num print, você pode cobrir antes de enviar.' },
+        {
+          p: 'Não pedimos seus documentos, telefone ou endereço, e pedimos que você não os inclua no relato. Se o seu nome ou foto aparecer num print, você pode cobrir antes de enviar.',
+        },
         { h3: 'Dos perfis e sites citados' },
         {
           ul: [
@@ -46,40 +55,84 @@ export const PRIVACY_POLICY: LegalDocument = {
           ],
         },
         { h3: 'De outras pessoas nos prints' },
-        { p: 'Nomes, fotos ou comentários de terceiros podem aparecer nas imagens. Eles ficam guardados só como parte da evidência e não são extraídos para a base.' },
+        {
+          p: 'Nomes, fotos ou comentários de terceiros podem aparecer nas imagens. Eles ficam guardados só como parte da evidência e não são extraídos para a base.',
+        },
         { h3: 'Registros técnicos' },
-        { p: 'Endereço IP transformado em código irreversível (hash), data e hora do acesso, páginas acessadas e resultado da verificação anti-robô. Ações da equipe no painel interno também são registradas.' },
-        { p: 'Não tratamos de propósito dados pessoais sensíveis, como saúde, religião ou orientação sexual.' },
+        {
+          p: 'Endereço IP transformado em código irreversível (hash), data e hora do acesso, páginas acessadas e resultado da verificação anti-robô. Ações da equipe no painel interno também são registradas.',
+        },
+        {
+          p: 'Não tratamos de propósito dados pessoais sensíveis, como saúde, religião ou orientação sexual.',
+        },
       ],
     },
     {
       id: 'finalidades',
       title: 'Para que usamos os dados e com que base legal',
       blocks: [
-        { p: 'Cada uso tem uma finalidade e uma base da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Não vendemos dados nem os usamos para publicidade.' },
+        {
+          p: 'Cada uso tem uma finalidade e uma base da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Não vendemos dados nem os usamos para publicidade.',
+        },
         {
           table: {
             head: ['Uso', 'Dados', 'Base legal'],
             rows: [
-              ['Montar a denúncia e o pacote para os canais oficiais', 'relato, prints, perfil, link, código', 'execução do serviço que você pediu (art. 7º, V)'],
-              ['Guardar o rascunho para você continuar depois', 'os mesmos da denúncia', 'execução do serviço (art. 7º, V)'],
-              ['Acompanhar a denúncia pelo protocolo', 'protocolo, código cifrado, andamento', 'execução do serviço (art. 7º, V)'],
-              ['Enviar lembretes e recuperar o código', 'e-mail', 'seu consentimento (art. 7º, I), que você pode retirar quando quiser'],
-              ['Organizar denúncias e identificar perfis e sites recorrentes', 'plataforma, @, link, domínio, código', 'legítimo interesse (art. 7º, IX), avaliado em teste de balanceamento'],
-              ['Preservar a evidência como foi enviada', 'dados de terceiros nos prints', 'legítimo interesse (art. 7º, IX)'],
-              ['Prevenir abuso e investigar incidentes de segurança', 'registros técnicos', 'legítimo interesse (art. 7º, IX)'],
-              ['Cumprir obrigação legal ou ordem de autoridade', 'o que for exigido', 'obrigação legal (art. 7º, II) e exercício de direitos (art. 7º, VI)'],
+              [
+                'Montar a denúncia e o pacote para os canais oficiais',
+                'relato, prints, perfil, link, código',
+                'execução do serviço que você pediu (art. 7º, V)',
+              ],
+              [
+                'Guardar o rascunho para você continuar depois',
+                'os mesmos da denúncia',
+                'execução do serviço (art. 7º, V)',
+              ],
+              [
+                'Acompanhar a denúncia pelo protocolo',
+                'protocolo, código cifrado, andamento',
+                'execução do serviço (art. 7º, V)',
+              ],
+              [
+                'Enviar lembretes e recuperar o código',
+                'e-mail',
+                'seu consentimento (art. 7º, I), que você pode retirar quando quiser',
+              ],
+              [
+                'Organizar denúncias e identificar perfis e sites recorrentes',
+                'plataforma, @, link, domínio, código',
+                'legítimo interesse (art. 7º, IX), avaliado em teste de balanceamento',
+              ],
+              [
+                'Preservar a evidência como foi enviada',
+                'dados de terceiros nos prints',
+                'legítimo interesse (art. 7º, IX)',
+              ],
+              [
+                'Prevenir abuso e investigar incidentes de segurança',
+                'registros técnicos',
+                'legítimo interesse (art. 7º, IX)',
+              ],
+              [
+                'Cumprir obrigação legal ou ordem de autoridade',
+                'o que for exigido',
+                'obrigação legal (art. 7º, II) e exercício de direitos (art. 7º, VI)',
+              ],
             ],
           },
         },
-        { p: 'O teste de balanceamento do legítimo interesse e o relatório de impacto estão disponíveis para a Autoridade Nacional de Proteção de Dados (ANPD) quando pedidos.' },
+        {
+          p: 'O teste de balanceamento do legítimo interesse e o relatório de impacto estão disponíveis para a Autoridade Nacional de Proteção de Dados (ANPD) quando pedidos.',
+        },
       ],
     },
     {
       id: 'ia-e-fornecedores',
       title: 'Inteligência artificial, fornecedores e compartilhamento',
       blocks: [
-        { p: 'Usamos inteligência artificial para ler os prints e redigir o texto formal. Você revisa tudo antes de enviar, e nada sai do Rastro para um órgão sem a sua ação.' },
+        {
+          p: 'Usamos inteligência artificial para ler os prints e redigir o texto formal. Você revisa tudo antes de enviar, e nada sai do Rastro para um órgão sem a sua ação.',
+        },
         { h3: 'Como a IA é usada' },
         {
           ul: [
@@ -96,12 +149,18 @@ export const PRIVACY_POLICY: LegalDocument = {
             rows: [
               ['Vercel', 'hospeda o site', '[região]'],
               ['Railway', 'hospeda a API, o banco de dados e as filas', '[região]'],
-              ['Cloudflare', 'proteção contra ataques, verificação anti-robô e armazenamento de prints e PDFs', '[região]'],
+              [
+                'Cloudflare',
+                'proteção contra ataques, verificação anti-robô e armazenamento de prints e PDFs',
+                '[região]',
+              ],
               ['OpenAI', 'leitura dos prints e redação do texto', 'Estados Unidos'],
             ],
           },
         },
-        { p: 'Parte desses serviços processa dados fora do Brasil. Essas transferências seguem o art. 33 da LGPD, com cláusulas contratuais dos fornecedores e as medidas de segurança descritas abaixo.' },
+        {
+          p: 'Parte desses serviços processa dados fora do Brasil. Essas transferências seguem o art. 33 da LGPD, com cláusulas contratuais dos fornecedores e as medidas de segurança descritas abaixo.',
+        },
         { h3: 'Com quem mais compartilhamos' },
         {
           ul: [
@@ -116,29 +175,41 @@ export const PRIVACY_POLICY: LegalDocument = {
       id: 'retencao',
       title: 'Por quanto tempo guardamos',
       blocks: [
-        { p: 'Cada dado tem um prazo. Depois dele, o dado é apagado de forma automática, ou antes disso se você pedir a exclusão.' },
+        {
+          p: 'Cada dado tem um prazo. Depois dele, o dado é apagado de forma automática, ou antes disso se você pedir a exclusão.',
+        },
         {
           table: {
             head: ['Dado', 'Prazo'],
             rows: [
               ['Rascunho não finalizado', '7 dias'],
-              ['Denúncia finalizada, prints, PDF e andamento', '24 meses após a última atualização'],
+              [
+                'Denúncia finalizada, prints, PDF e andamento',
+                '24 meses após a última atualização',
+              ],
               ['E-mail opcional', 'até o encerramento do caso ou 12 meses, o que vier primeiro'],
               ['Perfis, sites e códigos citados', 'enquanto houver denúncia válida ligada a eles'],
               ['Registros técnicos e de segurança', '6 meses'],
               ['Registros de uso da IA (sem conteúdo, só modelo, volume e custo)', '12 meses'],
-              ['Cópias de segurança (backups) cifradas', 'até [30] dias após a exclusão no sistema'],
+              [
+                'Cópias de segurança (backups) cifradas',
+                'até [30] dias após a exclusão no sistema',
+              ],
             ],
           },
         },
-        { p: 'Podemos guardar um dado por mais tempo só quando a lei exigir ou para defesa em processo judicial, e apenas o necessário para isso.' },
+        {
+          p: 'Podemos guardar um dado por mais tempo só quando a lei exigir ou para defesa em processo judicial, e apenas o necessário para isso.',
+        },
       ],
     },
     {
       id: 'seguranca',
       title: 'Segurança',
       blocks: [
-        { p: 'Protegemos os dados com controles técnicos e de acesso. Nenhum sistema é imune a falhas, mas trabalhamos para reduzir riscos e agir rápido se algo acontecer.' },
+        {
+          p: 'Protegemos os dados com controles técnicos e de acesso. Nenhum sistema é imune a falhas, mas trabalhamos para reduzir riscos e agir rápido se algo acontecer.',
+        },
         {
           ul: [
             'Conexões cifradas (HTTPS) e prints guardados em armazenamento privado, cifrado e acessível só por links temporários.',
@@ -166,15 +237,21 @@ export const PRIVACY_POLICY: LegalDocument = {
             'se opor a um tratamento feito com base em legítimo interesse.',
           ],
         },
-        { p: 'Quem denunciou pode apagar a própria denúncia pelo protocolo e código de acesso. Quem tiver um perfil ou site citado pode pedir acesso, correção ou oposição pelo e-mail do encarregado. Respondemos em até 15 dias. Se não ficar satisfeito, você pode reclamar à ANPD em gov.br/anpd.' },
-        { p: 'Para proteger quem denuncia, não revelamos a terceiros quem fez uma denúncia, salvo ordem judicial.' },
+        {
+          p: 'Quem denunciou pode apagar a própria denúncia pelo protocolo e código de acesso. Quem tiver um perfil ou site citado pode pedir acesso, correção ou oposição pelo e-mail do encarregado. Respondemos em até 15 dias. Se não ficar satisfeito, você pode reclamar à ANPD em gov.br/anpd.',
+        },
+        {
+          p: 'Para proteger quem denuncia, não revelamos a terceiros quem fez uma denúncia, salvo ordem judicial.',
+        },
       ],
     },
     {
       id: 'cookies',
       title: 'Cookies e armazenamento no navegador',
       blocks: [
-        { p: 'Usamos só o necessário para o site funcionar. Não usamos cookies de publicidade nem de rastreamento.' },
+        {
+          p: 'Usamos só o necessário para o site funcionar. Não usamos cookies de publicidade nem de rastreamento.',
+        },
         {
           ul: [
             'Cookie de sessão do acompanhamento, cifrado, apagado quando você sai ou após 30 minutos sem uso.',
@@ -188,13 +265,19 @@ export const PRIVACY_POLICY: LegalDocument = {
       id: 'criancas',
       title: 'Crianças e adolescentes',
       blocks: [
-        { p: 'O Rastro é voltado a maiores de 18 anos. Adolescentes que vejam publicidade de apostas podem usar o serviço com a ajuda de um responsável. Não pedimos idade nem dados que identifiquem menores.' },
+        {
+          p: 'O Rastro é voltado a maiores de 18 anos. Adolescentes que vejam publicidade de apostas podem usar o serviço com a ajuda de um responsável. Não pedimos idade nem dados que identifiquem menores.',
+        },
       ],
     },
     {
       id: 'mudancas',
       title: 'Mudanças nesta política',
-      blocks: [{ p: 'Quando mudarmos algo importante, avisaremos no site com antecedência e atualizaremos a data no topo desta página.' }],
+      blocks: [
+        {
+          p: 'Quando mudarmos algo importante, avisaremos no site com antecedência e atualizaremos a data no topo desta página.',
+        },
+      ],
     },
     {
       id: 'contato',

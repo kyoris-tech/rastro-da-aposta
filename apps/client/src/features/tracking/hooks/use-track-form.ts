@@ -29,7 +29,8 @@ export function useTrackForm(onSuccess: () => void = goToTracking) {
       });
 
       if (!parsed.success) {
-        const field: TrackingField = parsed.error.issues[0]?.path[0] === 'accessCode' ? 'accessCode' : 'protocol';
+        const field: TrackingField =
+          parsed.error.issues[0]?.path[0] === 'accessCode' ? 'accessCode' : 'protocol';
         setState({ kind: 'invalid', field, message: TRACK_FIELD_ERRORS[field] });
         return;
       }
@@ -46,7 +47,8 @@ export function useTrackForm(onSuccess: () => void = goToTracking) {
   );
 
   const fieldError = useCallback(
-    (field: TrackingField) => (state.kind === 'invalid' && state.field === field ? state.message : undefined),
+    (field: TrackingField) =>
+      state.kind === 'invalid' && state.field === field ? state.message : undefined,
     [state],
   );
 

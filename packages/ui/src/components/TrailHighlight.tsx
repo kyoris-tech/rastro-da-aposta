@@ -5,7 +5,9 @@ export interface TrailHighlightProps {
 }
 
 function TrailHighlightComponent({ children }: TrailHighlightProps) {
-  return <mark className="rounded-[4px] bg-signal-tint px-1 py-px text-signal-strong">{children}</mark>;
+  return (
+    <mark className="rounded-[4px] bg-signal-tint px-1 py-px text-signal-strong">{children}</mark>
+  );
 }
 
 export const TrailHighlight = memo(TrailHighlightComponent);

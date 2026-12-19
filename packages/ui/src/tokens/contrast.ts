@@ -1,5 +1,8 @@
 export function contrastRatio(foreground: string, background: string): number {
-  const [a, b] = [luminance(foreground), luminance(background)].sort((x, y) => y - x) as [number, number];
+  const [a, b] = [luminance(foreground), luminance(background)].sort((x, y) => y - x) as [
+    number,
+    number,
+  ];
   return (a + 0.05) / (b + 0.05);
 }
 

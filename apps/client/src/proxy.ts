@@ -12,12 +12,17 @@ const HTTP_FORBIDDEN = 403;
 export function proxy(request: NextRequest) {
   const { pathname, origin } = request.nextUrl;
 
-  if (pathname.startsWith(BFF_PREFIX) && isCrossSiteMutation(request.method, request.headers, origin)) {
+  if (
+    pathname.startsWith(BFF_PREFIX) &&
+    isCrossSiteMutation(request.method, request.headers, origin)
+  ) {
     return new NextResponse(null, { status: HTTP_FORBIDDEN });
   }
 
   const nonce = btoa(crypto.randomUUID());
-  const csp = buildContentSecurityPolicy(nonce, process.env.NODE_ENV !== 'production');
+  const csp = buildContentSecurityPolicy(nonce, process.env.NODE_ENV !== 'production', {
+    turnstile: true,
+  });
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(NONCE_HEADER, nonce);

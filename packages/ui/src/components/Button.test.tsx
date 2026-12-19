@@ -41,7 +41,11 @@ describe('Button', () => {
         Voltar
       </Button>,
     );
-    expect(screen.getByRole('button', { name: 'Voltar' })).toHaveClass('border-border', 'rounded-full', 'extra');
+    expect(screen.getByRole('button', { name: 'Voltar' })).toHaveClass(
+      'border-border',
+      'rounded-full',
+      'extra',
+    );
   });
 });
 

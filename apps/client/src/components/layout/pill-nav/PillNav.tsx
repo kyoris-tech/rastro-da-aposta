@@ -44,35 +44,59 @@ export function PillNav() {
       }
       event.preventDefault();
       setActiveId(target.id);
-      target.scrollIntoView({ behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? 'auto' : 'smooth' });
+      target.scrollIntoView({
+        behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? 'auto' : 'smooth',
+      });
       history.replaceState(null, '', href);
     },
     [onHome, setActiveId],
   );
 
-  const activeLabel = MAIN_NAV.find((item) => sectionIdFromHref(item.href) === activeId)?.label ?? LAYOUT_LABELS.fallbackSection;
+  const activeLabel =
+    MAIN_NAV.find((item) => sectionIdFromHref(item.href) === activeId)?.label ??
+    LAYOUT_LABELS.fallbackSection;
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 md:top-6">
-      <div className="flex w-full max-w-max flex-col items-center">
-        <div className="flex w-full items-center gap-2 rounded-full border border-border/70 bg-surface/75 py-1.5 pr-1.5 pl-3 shadow-pill backdrop-blur-xl supports-[backdrop-filter]:bg-surface/60 sm:gap-3 md:pl-4">
-          <Link href={ROUTES.home} aria-label={LAYOUT_LABELS.homeLink} className="flex flex-none items-center gap-2 rounded-full no-underline">
+    <header className="fixed inset-x-0 top-2 z-50 flex animate-fade-in justify-center px-4 md:top-3">
+      <div className="relative flex w-full max-w-max flex-col items-center">
+        <div className="flex w-full items-center gap-2 rounded-full border border-border/70 bg-surface/90 py-1.5 pr-1.5 pl-3 shadow-pill backdrop-blur-xl supports-[backdrop-filter]:bg-surface/85 sm:gap-3 md:pl-4">
+          <Link
+            href={ROUTES.home}
+            aria-label={LAYOUT_LABELS.homeLink}
+            className="flex flex-none items-center gap-2 rounded-full no-underline"
+          >
             <TrailMark size={NAV_MARK_SIZE} />
-            <span className="hidden font-display text-[17px] font-bold whitespace-nowrap text-ink xl:inline">{LAYOUT_LABELS.wordmark}</span>
+            <span className="hidden font-display text-[17px] font-bold whitespace-nowrap text-ink xl:inline">
+              {LAYOUT_LABELS.wordmark}
+            </span>
           </Link>
 
           <DesktopNav items={MAIN_NAV} activeId={activeId} onNavigate={onNavigate} />
 
-          <span className="min-w-0 flex-1 truncate px-1 text-sm font-semibold text-ink lg:hidden" aria-hidden="true">
+          <span
+            className="min-w-0 flex-1 truncate px-1 text-sm font-semibold text-ink lg:hidden"
+            aria-hidden="true"
+          >
             {activeLabel}
           </span>
 
           <ThemeToggle variant="ghost" className="max-sm:hidden" />
           <ReportCta className="max-sm:hidden" />
-          <MenuButton ref={menuButtonRef} open={open} controls={MOBILE_MENU_ID} onToggle={toggleMenu} />
+          <MenuButton
+            ref={menuButtonRef}
+            open={open}
+            controls={MOBILE_MENU_ID}
+            onToggle={toggleMenu}
+          />
         </div>
 
-        <MobileMenu open={open} items={MAIN_NAV} activeId={activeId} onNavigate={onNavigate} onClose={closeMenu} />
+        <MobileMenu
+          open={open}
+          items={MAIN_NAV}
+          activeId={activeId}
+          onNavigate={onNavigate}
+          onClose={closeMenu}
+        />
       </div>
     </header>
   );

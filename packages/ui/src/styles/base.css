@@ -1,4 +1,68 @@
-/* Estilos de base compartilhados por client e admin. Importe depois de tailwindcss e theme.css. */
+@theme {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 520ms var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 220ms ease-out both;
+  --animate-step-in: step-in 360ms var(--ease-out-soft) both;
+  --animate-pop-in: pop-in 420ms var(--ease-out-soft) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@utility stagger {
+  animation-delay: calc(var(--stagger, 0) * 55ms);
+}
+
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
 
 @layer base {
   html {
@@ -26,7 +90,6 @@
     text-wrap: pretty;
   }
 
-  /* Links no meio do texto precisam de mais que cor para serem reconhecidos (WCAG 1.4.1). */
   a {
     color: var(--rastro-color-primary);
     text-decoration-line: underline;
@@ -55,6 +118,16 @@
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
     }
   }
 }

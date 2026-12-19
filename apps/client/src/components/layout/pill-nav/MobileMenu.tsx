@@ -21,8 +21,12 @@ function MobileMenuComponent({ open, items, activeId, onNavigate, onClose }: Mob
   return (
     <div
       id={MOBILE_MENU_ID}
-      hidden={!open}
-      className="mt-3 w-[min(100%,20rem)] rounded-3xl border border-border bg-surface p-3 shadow-panel lg:hidden"
+      className={cn(
+        'absolute top-full mt-3 w-[min(100%,20rem)] origin-top rounded-3xl border border-border bg-surface p-3 shadow-panel transition-[opacity,transform,visibility] duration-250 ease-out-soft lg:hidden',
+        open
+          ? 'visible translate-y-0 scale-100 opacity-100'
+          : 'invisible -translate-y-2 scale-95 opacity-0',
+      )}
     >
       <nav aria-label={LAYOUT_LABELS.mobileNav}>
         <ul className="m-0 flex list-none flex-col gap-1 p-0">
@@ -36,7 +40,9 @@ function MobileMenuComponent({ open, items, activeId, onNavigate, onClose }: Mob
                   aria-current={active ? 'location' : undefined}
                   className={cn(
                     'block rounded-2xl px-4 py-3 text-base font-medium no-underline',
-                    active ? 'bg-primary text-on-primary hover:text-on-primary' : 'text-ink hover:bg-surface-2 hover:text-ink',
+                    active
+                      ? 'bg-primary text-on-primary hover:text-on-primary'
+                      : 'text-ink hover:bg-surface-2 hover:text-ink',
                   )}
                 >
                   {item.label}

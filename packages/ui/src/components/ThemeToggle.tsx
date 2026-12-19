@@ -51,7 +51,8 @@ function ThemeToggleComponent({ className, variant = 'outline' }: ThemeTogglePro
   }, []);
 
   const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
-  const label = theme === null ? LABELS.pending : nextTheme === 'dark' ? LABELS.enableDark : LABELS.enableLight;
+  const label =
+    theme === null ? LABELS.pending : nextTheme === 'dark' ? LABELS.enableDark : LABELS.enableLight;
 
   function toggle() {
     document.documentElement.dataset.theme = nextTheme;
@@ -67,12 +68,18 @@ function ThemeToggleComponent({ className, variant = 'outline' }: ThemeTogglePro
       aria-label={label}
       title={theme === null ? undefined : label}
       className={cn(
-        'inline-flex size-target flex-none cursor-pointer items-center justify-center text-ink transition-colors duration-150',
-        variant === 'outline' ? 'rounded-md border border-border bg-surface hover:bg-surface-2' : 'rounded-full hover:bg-surface-2',
+        'inline-flex size-target flex-none cursor-pointer items-center justify-center text-ink transition-[background-color,transform] duration-200 active:scale-90',
+        variant === 'outline'
+          ? 'rounded-md border border-border bg-surface hover:bg-surface-2'
+          : 'rounded-full hover:bg-surface-2',
         className,
       )}
     >
-      {theme === null ? null : theme === 'dark' ? <SunIcon size={ICON_SIZE} /> : <MoonIcon size={ICON_SIZE} />}
+      {theme === null ? null : (
+        <span key={theme} className="animate-pop-in">
+          {theme === 'dark' ? <SunIcon size={ICON_SIZE} /> : <MoonIcon size={ICON_SIZE} />}
+        </span>
+      )}
     </button>
   );
 }

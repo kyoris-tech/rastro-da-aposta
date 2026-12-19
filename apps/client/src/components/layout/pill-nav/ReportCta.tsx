@@ -14,7 +14,11 @@ function ReportCtaComponent({ className, onClick }: ReportCtaProps) {
     <Link
       href={ROUTES.report}
       onClick={onClick}
-      className={buttonClasses({ size: 'sm', shape: 'pill', className: cn('flex-none whitespace-nowrap', className) })}
+      className={buttonClasses({
+        size: 'sm',
+        shape: 'pill',
+        className: cn('flex-none whitespace-nowrap', className),
+      })}
     >
       {LAYOUT_LABELS.reportCta}
     </Link>

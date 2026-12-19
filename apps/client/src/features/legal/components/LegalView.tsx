@@ -12,11 +12,14 @@ export interface LegalViewProps {
 export function LegalView({ document }: LegalViewProps) {
   return (
     <Container className="pt-36 pb-24 md:pt-44 md:pb-32">
-      <header className="max-w-[720px]">
+      <header className="max-w-[720px] animate-fade-up">
         <Eyebrow className="mb-3">
-          {LEGAL_LABELS.updatedAt} <time dateTime={document.updatedAt}>{formatLongDate(document.updatedAt)}</time>
+          {LEGAL_LABELS.updatedAt}{' '}
+          <time dateTime={document.updatedAt}>{formatLongDate(document.updatedAt)}</time>
         </Eyebrow>
-        <h1 className="m-0 text-[34px] leading-snug font-bold tracking-tight sm:text-4xl">{document.title}</h1>
+        <h1 className="m-0 text-[34px] leading-snug font-bold tracking-tight sm:text-4xl">
+          {document.title}
+        </h1>
         <p className="m-0 mt-4 text-md text-muted">{document.description}</p>
         {document.draft ? (
           <Badge tone="signal" shape="pill" className="mt-6">

@@ -14,6 +14,13 @@ describe('buildContentSecurityPolicy', () => {
   it('permite unsafe-eval apenas em desenvolvimento', () => {
     expect(buildContentSecurityPolicy('abc', true)).toContain("'unsafe-eval'");
   });
+
+  it('só libera o Cloudflare Turnstile quando pedido', () => {
+    expect(buildContentSecurityPolicy('abc', false)).toContain("frame-src 'none'");
+    const csp = buildContentSecurityPolicy('abc', false, { turnstile: true });
+    expect(csp).toContain('frame-src https://challenges.cloudflare.com');
+    expect(csp).toContain("'strict-dynamic' https://challenges.cloudflare.com");
+  });
 });
 
 describe('isCrossSiteMutation', () => {

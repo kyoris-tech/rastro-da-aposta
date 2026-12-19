@@ -9,10 +9,19 @@ export interface BackendRequest {
   body?: unknown;
 }
 
-export async function backendFetch(path: string, { method = 'GET', body }: BackendRequest = {}): Promise<Response> {
+export async function backendFetch(
+  path: string,
+  { method = 'GET', body }: BackendRequest = {},
+): Promise<Response> {
   const env = getServerEnv();
   const payload = body === undefined ? undefined : JSON.stringify(body);
-  const signature = signRequest({ method, path, body: payload, keyId: env.bffKeyId, secret: env.bffHmacSecret });
+  const signature = signRequest({
+    method,
+    path,
+    body: payload,
+    keyId: env.bffKeyId,
+    secret: env.bffHmacSecret,
+  });
 
   return fetch(new URL(path, env.apiUrl), {
     method,

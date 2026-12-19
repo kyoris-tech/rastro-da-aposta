@@ -12,7 +12,10 @@ export interface MenuButtonProps {
   onToggle: () => void;
 }
 
-const MenuButtonComponent = forwardRef<HTMLButtonElement, MenuButtonProps>(function MenuButton({ open, controls, onToggle }, ref) {
+const MenuButtonComponent = forwardRef<HTMLButtonElement, MenuButtonProps>(function MenuButton(
+  { open, controls, onToggle },
+  ref,
+) {
   return (
     <button
       ref={ref}
@@ -21,9 +24,11 @@ const MenuButtonComponent = forwardRef<HTMLButtonElement, MenuButtonProps>(funct
       aria-expanded={open}
       aria-controls={controls}
       onClick={onToggle}
-      className="inline-flex size-target flex-none cursor-pointer items-center justify-center rounded-full text-ink hover:bg-surface-2 lg:hidden"
+      className="inline-flex size-target flex-none cursor-pointer items-center justify-center rounded-full text-ink transition-[background-color,transform] duration-200 hover:bg-surface-2 active:scale-90 lg:hidden"
     >
-      {open ? <CloseIcon size={MENU_ICON_SIZE} /> : <MenuIcon size={MENU_ICON_SIZE} />}
+      <span key={open ? 'close' : 'menu'} className="animate-pop-in">
+        {open ? <CloseIcon size={MENU_ICON_SIZE} /> : <MenuIcon size={MENU_ICON_SIZE} />}
+      </span>
     </button>
   );
 });

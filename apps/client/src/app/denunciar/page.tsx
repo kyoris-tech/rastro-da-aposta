@@ -1,11 +1,29 @@
 import type { Metadata } from 'next';
-import { ComingSoonView } from '@/features/coming-soon/components/ComingSoonView';
-import { COMING_SOON_PAGES } from '@/features/coming-soon/labels';
+import { getReportCatalog } from '@/features/report/api.server';
+import { ReportView } from '@/features/report/components/ReportView';
+import { CATEGORY_QUERY_PARAM } from '@/features/report/constants';
+import { REPORT_LABELS } from '@/features/report/labels';
+import { getTurnstileSiteKey } from '@/config/env';
 
-const CONTENT = COMING_SOON_PAGES.report;
+export const metadata: Metadata = { title: REPORT_LABELS.title };
 
-export const metadata: Metadata = { title: CONTENT.title };
+export interface ReportPageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
 
-export default function Page() {
-  return <ComingSoonView content={CONTENT} />;
+export default async function ReportPage({ searchParams }: ReportPageProps) {
+  const [catalog, params] = await Promise.all([getReportCatalog(), searchParams]);
+  const requested = params[CATEGORY_QUERY_PARAM];
+  const slug = typeof requested === 'string' ? requested : null;
+  const initialCategory = catalog?.categories.some((category) => category.slug === slug)
+    ? slug
+    : null;
+
+  return (
+    <ReportView
+      catalog={catalog}
+      initialCategory={initialCategory}
+      turnstileSiteKey={getTurnstileSiteKey()}
+    />
+  );
 }

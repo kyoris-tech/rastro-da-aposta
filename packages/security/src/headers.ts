@@ -2,14 +2,22 @@ export const NONCE_HEADER = 'x-nonce';
 
 const HSTS_MAX_AGE_SECONDS = 63_072_000;
 
-export function buildContentSecurityPolicy(nonce: string, isDev: boolean): string {
+export const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
+
+export interface ContentSecurityOptions {
+  turnstile?: boolean;
+}
+
+export function buildContentSecurityPolicy(nonce: string, isDev: boolean, { turnstile = false }: ContentSecurityOptions = {}): string {
+  const turnstileSource = turnstile ? ` ${TURNSTILE_ORIGIN}` : '';
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${turnstileSource}${isDev ? " 'unsafe-eval'" : ''}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self'",
     "connect-src 'self'",
+    `frame-src ${turnstile ? TURNSTILE_ORIGIN : "'none'"}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",

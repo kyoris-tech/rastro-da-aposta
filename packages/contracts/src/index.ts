@@ -39,8 +39,15 @@ export const PublicUrl = z
   .url()
   .refine((value) => {
     const url = new URL(value);
-    return (url.protocol === 'http:' || url.protocol === 'https:') && !url.username && !url.password;
-  }, 'Informe um link que comece com http:// ou https://');
+    return (
+      (url.protocol === 'http:' || url.protocol === 'https:') && !url.username && !url.password
+    );
+  }, 'Informe um link que comece com http:// ou https://')
+  .transform((value) => {
+    const url = new URL(value);
+    url.hash = '';
+    return url.toString();
+  });
 
 export const Handle = z
   .string()
@@ -57,24 +64,36 @@ export const CreateReportInput = z.object({
 });
 export type CreateReportInput = z.infer<typeof CreateReportInput>;
 
+const TARGET_REQUIRED_MESSAGE = 'Informe pelo menos o perfil, um link ou um código promocional.';
+
+const TargetFields = {
+  profile: z
+    .object({
+      platform: Platform,
+      handle: Handle,
+      url: PublicUrl.optional(),
+    })
+    .optional(),
+  links: z.array(PublicUrl).max(10).default([]),
+  promoCodes: z.array(PromoCode).max(10).default([]),
+};
+
+function hasTarget(targets: { profile?: unknown; links: string[]; promoCodes: string[] }): boolean {
+  return Boolean(targets.profile) || targets.links.length > 0 || targets.promoCodes.length > 0;
+}
+
+export const ReportTargetsInput = z
+  .object(TargetFields)
+  .refine(hasTarget, { message: TARGET_REQUIRED_MESSAGE, path: ['profile'] });
+export type ReportTargetsInput = z.infer<typeof ReportTargetsInput>;
+
 export const TargetsInput = z
   .object({
-    profile: z
-      .object({
-        platform: Platform,
-        handle: Handle,
-        url: PublicUrl.optional(),
-      })
-      .optional(),
-    links: z.array(PublicUrl).max(10).default([]),
-    promoCodes: z.array(PromoCode).max(10).default([]),
+    ...TargetFields,
     format: OccurrenceFormat,
     observedAt: z.coerce.date().optional(),
   })
-  .refine((t) => Boolean(t.profile) || t.links.length > 0 || t.promoCodes.length > 0, {
-    message: 'Informe pelo menos o perfil, um link ou um código promocional.',
-    path: ['profile'],
-  });
+  .refine(hasTarget, { message: TARGET_REQUIRED_MESSAGE, path: ['profile'] });
 export type TargetsInput = z.infer<typeof TargetsInput>;
 
 export const TrackingSessionInput = z.object({
@@ -121,3 +140,99 @@ export const CategoryListResponse = z.object({
   data: z.array(CategoryResponse),
 });
 export type CategoryListResponse = z.infer<typeof CategoryListResponse>;
+
+export const LegalRuleResponse = z.object({
+  slug: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  sourceUrl: z.string(),
+  validFrom: z.string(),
+});
+export type LegalRuleResponse = z.infer<typeof LegalRuleResponse>;
+
+export const PlatformChannelLink = z.object({
+  label: z.string().min(1),
+  url: z.string().regex(/^(https:\/\/|mailto:)/),
+});
+export type PlatformChannelLink = z.infer<typeof PlatformChannelLink>;
+
+export const PlatformChannelResponse = z.object({
+  platform: Platform,
+  name: z.string(),
+  steps: z.array(z.string()),
+  links: z.array(PlatformChannelLink),
+});
+export type PlatformChannelResponse = z.infer<typeof PlatformChannelResponse>;
+
+export const PlatformChannelListResponse = z.object({
+  data: z.array(PlatformChannelResponse),
+});
+export type PlatformChannelListResponse = z.infer<typeof PlatformChannelListResponse>;
+
+export const ReportStatus = z.enum([
+  'DRAFT',
+  'ANALYZING',
+  'READY_FOR_REVIEW',
+  'FINALIZED',
+  'SPAM',
+  'INVALID',
+]);
+export type ReportStatus = z.infer<typeof ReportStatus>;
+
+export const SaveReportDraftInput = z.object({
+  clientRef: z.uuid(),
+  categorySlug: z.string().trim().min(2).max(64),
+  targets: ReportTargetsInput,
+  turnstileToken: z.string().min(1).max(2048).optional(),
+});
+export type SaveReportDraftInput = z.infer<typeof SaveReportDraftInput>;
+
+export const SaveReportDraftResponse = z.object({
+  id: z.uuid(),
+  status: ReportStatus,
+});
+export type SaveReportDraftResponse = z.infer<typeof SaveReportDraftResponse>;
+
+export const AdminReportListQuery = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  status: ReportStatus.optional(),
+});
+export type AdminReportListQuery = z.infer<typeof AdminReportListQuery>;
+
+const AdminReportProfile = z.object({
+  platform: Platform,
+  handle: z.string(),
+  url: z.string().nullable(),
+});
+
+export const AdminReportSummary = z.object({
+  id: z.uuid(),
+  status: ReportStatus,
+  categoryName: z.string(),
+  profile: AdminReportProfile.nullable(),
+  linkCount: z.number().int(),
+  promoCodeCount: z.number().int(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type AdminReportSummary = z.infer<typeof AdminReportSummary>;
+
+export const AdminReportListResponse = z.object({
+  data: z.array(AdminReportSummary),
+  page: z.number().int(),
+  pageSize: z.number().int(),
+  total: z.number().int(),
+});
+export type AdminReportListResponse = z.infer<typeof AdminReportListResponse>;
+
+export const AdminReportDetail = z.object({
+  id: z.uuid(),
+  status: ReportStatus,
+  category: z.object({ slug: z.string(), name: z.string() }),
+  profile: AdminReportProfile.nullable(),
+  links: z.array(z.string()),
+  promoCodes: z.array(z.string()),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type AdminReportDetail = z.infer<typeof AdminReportDetail>;

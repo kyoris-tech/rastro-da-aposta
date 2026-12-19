@@ -1,6 +1,10 @@
 import { memo, useMemo } from 'react';
 import { Badge, Card, Eyebrow, TrailHighlight, TrailSteps, type TrailStep } from '@rastro/ui';
-import { TRAIL_EXAMPLE_AFFILIATE_INDEX, TRAIL_EXAMPLE_REF_PARAM, TRAIL_EXAMPLE_STEPS } from '../constants';
+import {
+  TRAIL_EXAMPLE_AFFILIATE_INDEX,
+  TRAIL_EXAMPLE_REF_PARAM,
+  TRAIL_EXAMPLE_STEPS,
+} from '../constants';
 import { TRAIL_EXAMPLE_LABELS } from '../labels';
 import { ReadyBadge } from './ReadyBadge';
 
@@ -25,10 +29,10 @@ function TrailExampleComponent() {
 
   return (
     <figure className="relative m-0">
-      <Card elevation="raised" className="rounded-2xl p-6 sm:p-8">
+      <Card elevation="raised" className="rounded-2xl p-6 text-ink sm:p-8">
         <Eyebrow className="mb-5">{TRAIL_EXAMPLE_LABELS.eyebrow}</Eyebrow>
         <div aria-hidden="true">
-          <TrailSteps steps={steps} />
+          <TrailSteps steps={steps} animated staggerOffset={4} />
           <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-4.5">
             <Badge tone="primary">
               {TRAIL_EXAMPLE_LABELS.codeLabel}: {TRAIL_EXAMPLE_LABELS.code}

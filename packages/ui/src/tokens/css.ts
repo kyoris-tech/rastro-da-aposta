@@ -1,5 +1,14 @@
 import { colorRoles, dark, light, type Palette } from './colors.js';
-import { fontSizes, fonts, layout, letterSpacings, lineHeights, motion, radii, shadows } from './scales.js';
+import {
+  fontSizes,
+  fonts,
+  layout,
+  letterSpacings,
+  lineHeights,
+  motion,
+  radii,
+  shadows,
+} from './scales.js';
 
 const PREFIX = '--rastro';
 function block(selector: string, lines: string[]): string {
@@ -7,7 +16,10 @@ function block(selector: string, lines: string[]): string {
 }
 
 function colorLines(palette: Palette, scheme: 'light' | 'dark'): string[] {
-  return [...colorRoles.map((role) => `${PREFIX}-color-${role}: ${palette[role]};`), `color-scheme: ${scheme};`];
+  return [
+    ...colorRoles.map((role) => `${PREFIX}-color-${role}: ${palette[role]};`),
+    `color-scheme: ${scheme};`,
+  ];
 }
 
 function group(name: string, values: Record<string, string>): string[] {
@@ -28,7 +40,10 @@ export function renderTokensCss(): string {
 
   return [
     block(':root', [...colorLines(light, 'light'), ...scales]),
-    `@media (prefers-color-scheme: dark) {\n${block(":root:not([data-theme='light'])", colorLines(dark, 'dark'))
+    `@media (prefers-color-scheme: dark) {\n${block(
+      ":root:not([data-theme='light'])",
+      colorLines(dark, 'dark'),
+    )
       .split('\n')
       .map((line) => (line ? `  ${line}` : line))
       .join('\n')}}\n`,

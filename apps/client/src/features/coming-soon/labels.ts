@@ -6,17 +6,12 @@ export const COMING_SOON_LABELS = {
 } as const;
 
 export const COMING_SOON_PAGES = {
-  report: {
-    title: 'Fazer uma denúncia',
-    sprint: 'Sprint 1',
-    paragraphs: [
-      'O formulário guiado está sendo construído: categoria, perfil, link, código promocional e prints, com o texto pronto para o Fala.BR.',
-    ],
-  },
   tracking: {
     title: 'Acompanhar denúncia',
     sprint: 'Sprint 3',
-    paragraphs: ['Em breve você vai poder registrar o protocolo do Fala.BR e atualizar o andamento de cada envio por aqui.'],
+    paragraphs: [
+      'Em breve você vai poder registrar o protocolo do Fala.BR e atualizar o andamento de cada envio por aqui.',
+    ],
   },
   support: {
     title: 'Página de apoio',

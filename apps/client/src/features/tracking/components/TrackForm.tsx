@@ -16,7 +16,11 @@ export function TrackForm({ className, onSuccess }: TrackFormProps) {
   const sending = state.kind === 'sending';
 
   return (
-    <form onSubmit={onSubmit} noValidate className={cn('flex flex-wrap items-start gap-3.5', className)}>
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className={cn('flex flex-wrap items-start gap-3.5', className)}
+    >
       <TextField
         name="protocol"
         label={TRACK_FORM_LABELS.protocol}
@@ -38,10 +42,20 @@ export function TrackForm({ className, onSuccess }: TrackFormProps) {
         error={fieldError('accessCode')}
         wrapperClassName={FIELD_WRAPPER}
       />
-      <Button type="submit" size="lg" shape="pill" disabled={sending} className="mt-[29px] max-sm:mt-0 max-sm:w-full">
+      <Button
+        type="submit"
+        size="lg"
+        shape="pill"
+        disabled={sending}
+        className="mt-[29px] max-sm:mt-0 max-sm:w-full"
+      >
         {sending ? TRACK_FORM_LABELS.sending : TRACK_FORM_LABELS.submit}
       </Button>
-      <p role="status" aria-live="polite" className="m-0 w-full text-sm font-medium text-signal-strong empty:hidden">
+      <p
+        role="status"
+        aria-live="polite"
+        className="m-0 w-full text-sm font-medium text-signal-strong empty:hidden"
+      >
         {state.kind === 'error' ? state.message : ''}
       </p>
     </form>

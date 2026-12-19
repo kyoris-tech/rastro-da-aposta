@@ -21,7 +21,12 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 function CardComponent({ tone = 'surface', elevation = 'flat', className, ...props }: CardProps) {
-  return <div className={cn('rounded-lg p-6', TONE_CLASSES[tone], ELEVATION_CLASSES[elevation], className)} {...props} />;
+  return (
+    <div
+      className={cn('rounded-lg p-6', TONE_CLASSES[tone], ELEVATION_CLASSES[elevation], className)}
+      {...props}
+    />
+  );
 }
 
 export const Card = memo(CardComponent);

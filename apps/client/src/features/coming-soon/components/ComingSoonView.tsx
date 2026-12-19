@@ -11,7 +11,7 @@ export interface ComingSoonViewProps {
 export function ComingSoonView({ content }: ComingSoonViewProps) {
   return (
     <Container className="pt-36 pb-24 md:pt-44 md:pb-32">
-      <div className="max-w-[640px]">
+      <div className="max-w-[640px] animate-fade-up">
         <Eyebrow tone="signal" className="mb-3">
           {COMING_SOON_LABELS.inProgress} · {content.sprint}
         </Eyebrow>
@@ -23,7 +23,10 @@ export function ComingSoonView({ content }: ComingSoonViewProps) {
             </p>
           ))}
         </div>
-        <Link href={ROUTES.home} className={buttonClasses({ variant: 'secondary', className: 'mt-8' })}>
+        <Link
+          href={ROUTES.home}
+          className={buttonClasses({ variant: 'secondary', className: 'mt-8' })}
+        >
           {COMING_SOON_LABELS.backHome}
         </Link>
       </div>

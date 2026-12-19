@@ -1,7 +1,8 @@
 import type { HomeCategory } from './types';
 
 export const HERO_LABELS = {
-  title: 'Toda aposta deixa um rastro. Ajude a seguir.',
+  title: 'Toda aposta deixa um rastro.',
+  titleAccent: 'Ajude a seguir.',
   lead: 'Viu alguém divulgando bet, cassino online ou jogo do tigrinho, um link com cupom ou um site suspeito? Em poucos minutos você monta uma denúncia completa, com perfil, link e código promocional, pronta para o Fala.BR e os canais certos.',
   primaryCta: 'Fazer uma denúncia',
   secondaryCta: 'Acompanhar pelo protocolo',
@@ -22,10 +23,22 @@ export const HOW_IT_WORKS_LABELS = {
   title: 'Como funciona',
   lead: 'Você não precisa saber qual órgão procurar nem como escrever uma denúncia formal. A gente organiza e você só confere.',
   steps: [
-    { title: 'Conte o que viu', text: 'Escolha a categoria e informe o perfil, o link ou o código promocional divulgado.' },
-    { title: 'Anexe os prints', text: 'Até 8 imagens. Elas ficam privadas e recebem um código de integridade.' },
-    { title: 'Revise com ajuda da IA', text: 'A IA organiza o texto e aponta o que falta. Nada sai sem a sua confirmação.' },
-    { title: 'Envie e acompanhe', text: 'Siga o passo a passo do Fala.BR e volte pelo protocolo para registrar o andamento.' },
+    {
+      title: 'Conte o que viu',
+      text: 'Escolha a categoria e informe o perfil, o link ou o código promocional divulgado.',
+    },
+    {
+      title: 'Anexe os prints',
+      text: 'Até 8 imagens. Elas ficam privadas e recebem um código de integridade.',
+    },
+    {
+      title: 'Revise com ajuda da IA',
+      text: 'A IA organiza o texto e aponta o que falta. Nada sai sem a sua confirmação.',
+    },
+    {
+      title: 'Envie e acompanhe',
+      text: 'Siga o passo a passo do Fala.BR e volte pelo protocolo para registrar o andamento.',
+    },
   ],
 } as const;
 
@@ -33,12 +46,48 @@ export const CATEGORIES_LABELS = {
   title: 'O que você pode denunciar',
   lead: 'Cada categoria leva aos canais certos, com o texto já adaptado para cada um.',
   items: [
-    { slug: 'divulgacao-perfil', name: 'Divulgação por perfil', description: 'Influenciador ou página com link, cupom ou bônus', icon: 'person', tone: 'primary' },
-    { slug: 'site-aplicativo', name: 'Site ou aplicativo', description: 'Bet, cassino online, site espelho ou app', icon: 'globe', tone: 'primary' },
-    { slug: 'grupo-canal', name: 'Grupo ou canal', description: 'Telegram, WhatsApp ou Discord', icon: 'chat', tone: 'primary' },
-    { slug: 'prejuizo-apostador', name: 'Prejuízo ao apostador', description: 'Saque negado, saldo retido, bônus enganoso', icon: 'wallet', tone: 'signal' },
-    { slug: 'golpe-dinheiro', name: 'Golpe com dinheiro', description: 'Pix para falsa casa de apostas ou promessa de renda', icon: 'alert', tone: 'signal' },
-    { slug: 'conteudo-menores', name: 'Conteúdo para menores', description: 'Linguagem infantil, jogos ou público jovem', icon: 'shield', tone: 'signal' },
+    {
+      slug: 'divulgacao-perfil',
+      name: 'Divulgação por perfil',
+      description: 'Influenciador ou página com link, cupom ou bônus',
+      icon: 'person',
+      tone: 'primary',
+    },
+    {
+      slug: 'site-aplicativo',
+      name: 'Site ou aplicativo',
+      description: 'Bet, cassino online, site espelho ou app',
+      icon: 'globe',
+      tone: 'sky',
+    },
+    {
+      slug: 'grupo-canal',
+      name: 'Grupo ou canal',
+      description: 'Telegram, WhatsApp ou Discord',
+      icon: 'chat',
+      tone: 'violet',
+    },
+    {
+      slug: 'prejuizo-apostador',
+      name: 'Prejuízo ao apostador',
+      description: 'Saque negado, saldo retido, bônus enganoso',
+      icon: 'wallet',
+      tone: 'signal',
+    },
+    {
+      slug: 'golpe-dinheiro',
+      name: 'Golpe com dinheiro',
+      description: 'Pix para falsa casa de apostas ou promessa de renda',
+      icon: 'alert',
+      tone: 'rose',
+    },
+    {
+      slug: 'conteudo-menores',
+      name: 'Conteúdo para menores',
+      description: 'Linguagem infantil, jogos ou público jovem',
+      icon: 'shield',
+      tone: 'amber',
+    },
   ] satisfies HomeCategory[],
 } as const;
 
@@ -49,7 +98,10 @@ export const PRIVACY_LABELS = {
     { title: 'Sem cadastro', text: 'Você acompanha pelo protocolo e por um código só seu.' },
     { title: 'Prints privados', text: 'Guardados com criptografia e sem a localização da foto.' },
     { title: 'Nada é publicado', text: 'Não expomos denúncias nem fazemos lista de acusados.' },
-    { title: 'A IA não acusa', text: 'Ela descreve o que você viu. Quem decide são os órgãos competentes.' },
+    {
+      title: 'A IA não acusa',
+      text: 'Ela descreve o que você viu. Quem decide são os órgãos competentes.',
+    },
   ],
 } as const;
 

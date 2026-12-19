@@ -29,3 +29,11 @@ export function getServerEnv(): ServerEnv {
     isProduction: process.env.NODE_ENV === 'production',
   };
 }
+
+export function getTurnstileSiteKey(): string | null {
+  const siteKey = process.env.TURNSTILE_SITE_KEY?.trim();
+  if (!siteKey && process.env.NODE_ENV === 'production') {
+    throw new Error('Variável de ambiente ausente: TURNSTILE_SITE_KEY');
+  }
+  return siteKey || null;
+}

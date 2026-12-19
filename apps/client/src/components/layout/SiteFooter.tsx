@@ -62,7 +62,12 @@ function SiteFooterComponent() {
           </span>
           <span>
             {footer.builtBy}
-            <a href={COMPANY_URL} target="_blank" rel="noopener noreferrer" className={INVERSE_LINK}>
+            <a
+              href={COMPANY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={INVERSE_LINK}
+            >
               {footer.company}
             </a>
           </span>

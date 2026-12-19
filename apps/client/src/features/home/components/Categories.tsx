@@ -9,10 +9,15 @@ const TITLE_ID = `${HOME_SECTION_IDS.categories}-titulo`;
 function CategoriesComponent() {
   return (
     <Section id={HOME_SECTION_IDS.categories} aria-labelledby={TITLE_ID}>
-      <SectionHeader id={TITLE_ID} title={CATEGORIES_LABELS.title} lead={CATEGORIES_LABELS.lead} />
+      <SectionHeader
+        className="reveal"
+        id={TITLE_ID}
+        title={CATEGORIES_LABELS.title}
+        lead={CATEGORIES_LABELS.lead}
+      />
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5 p-0">
         {CATEGORIES_LABELS.items.map((category) => (
-          <li key={category.slug}>
+          <li key={category.slug} className="reveal">
             <CategoryCard category={category} />
           </li>
         ))}

@@ -5,7 +5,9 @@ export const TRACKING_SESSION_ENDPOINT = '/api/bff/tracking/session';
 
 const REJECTED_STATUSES = new Set([401, 404]);
 
-export async function openTrackingSession(input: TrackingSessionInput): Promise<TrackingSessionResult> {
+export async function openTrackingSession(
+  input: TrackingSessionInput,
+): Promise<TrackingSessionResult> {
   try {
     const response = await fetch(TRACKING_SESSION_ENDPOINT, {
       method: 'POST',
