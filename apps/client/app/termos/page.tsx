@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
-import { ComingSoon } from '@/components/site/coming-soon';
+import { LegalPage } from '@/components/legal/legal-page';
+import { termsOfUse } from '@/content/legal/terms';
 
-export const metadata: Metadata = { title: 'Termos de uso' };
+export const metadata: Metadata = { title: termsOfUse.title, description: termsOfUse.description };
 
 export default function Page() {
-  return (
-    <ComingSoon title="Termos de uso" task="Fase 0">
-      <p>Os termos estão em revisão jurídica e serão publicados antes do piloto.</p>
-    </ComingSoon>
-  );
+  return <LegalPage document={termsOfUse} />;
 }
