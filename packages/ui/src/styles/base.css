@@ -1,0 +1,60 @@
+/* Estilos de base compartilhados por client e admin. Importe depois de tailwindcss e theme.css. */
+
+@layer base {
+  html {
+    background: var(--rastro-color-bg);
+    color: var(--rastro-color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--rastro-font-body);
+    font-size: var(--rastro-text-base);
+    line-height: var(--rastro-leading-normal);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--rastro-font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Links no meio do texto precisam de mais que cor para serem reconhecidos (WCAG 1.4.1). */
+  a {
+    color: var(--rastro-color-primary);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--rastro-color-primary-hover);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--rastro-color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--rastro-color-primary-tint);
+    color: var(--rastro-color-ink);
+  }
+
+  [id] {
+    scroll-margin-top: 88px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

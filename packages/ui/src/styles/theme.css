@@ -1,0 +1,56 @@
+/* Gerado por scripts/build-tokens.ts a partir de src/tokens. Não edite à mão. */
+
+/* As classes usadas nos componentes do pacote entram no build de quem importa este arquivo. */
+@source "../";
+
+@theme inline {
+  --color-bg: var(--rastro-color-bg);
+  --color-surface: var(--rastro-color-surface);
+  --color-surface-2: var(--rastro-color-surface-2);
+  --color-border: var(--rastro-color-border);
+  --color-ink: var(--rastro-color-ink);
+  --color-muted: var(--rastro-color-muted);
+  --color-primary: var(--rastro-color-primary);
+  --color-primary-hover: var(--rastro-color-primary-hover);
+  --color-on-primary: var(--rastro-color-on-primary);
+  --color-primary-tint: var(--rastro-color-primary-tint);
+  --color-primary-strong: var(--rastro-color-primary-strong);
+  --color-signal: var(--rastro-color-signal);
+  --color-signal-tint: var(--rastro-color-signal-tint);
+  --color-signal-strong: var(--rastro-color-signal-strong);
+  --color-trail: var(--rastro-color-trail);
+  --color-trail-end: var(--rastro-color-trail-end);
+  --color-inverse-bg: var(--rastro-color-inverse-bg);
+  --color-inverse-border: var(--rastro-color-inverse-border);
+  --color-inverse-ink: var(--rastro-color-inverse-ink);
+  --color-inverse-muted: var(--rastro-color-inverse-muted);
+  --font-display: var(--rastro-font-display);
+  --font-body: var(--rastro-font-body);
+  --font-mono: var(--rastro-font-mono);
+  --radius-sm: var(--rastro-radius-sm);
+  --radius-md: var(--rastro-radius-md);
+  --radius-lg: var(--rastro-radius-lg);
+  --radius-xl: var(--rastro-radius-xl);
+  --radius-2xl: var(--rastro-radius-2xl);
+  --radius-pill: var(--rastro-radius-pill);
+  --tracking-tighter: var(--rastro-tracking-tighter);
+  --tracking-tight: var(--rastro-tracking-tight);
+  --tracking-wide: var(--rastro-tracking-wide);
+  --leading-tight: var(--rastro-leading-tight);
+  --leading-snug: var(--rastro-leading-snug);
+  --leading-normal: var(--rastro-leading-normal);
+  --text-xs: var(--rastro-text-xs);
+  --text-sm: var(--rastro-text-sm);
+  --text-base: var(--rastro-text-base);
+  --text-md: var(--rastro-text-md);
+  --text-lg: var(--rastro-text-lg);
+  --text-xl: var(--rastro-text-xl);
+  --text-2xl: var(--rastro-text-2xl);
+  --text-3xl: var(--rastro-text-3xl);
+  --text-4xl: var(--rastro-text-4xl);
+  --text-5xl: var(--rastro-text-5xl);
+  --container-page: var(--rastro-layout-container-max);
+  --spacing-target: var(--rastro-layout-target-min);
+  --spacing-target-lg: var(--rastro-layout-target-lg);
+  --ease-out: var(--rastro-motion-ease-out);
+}
