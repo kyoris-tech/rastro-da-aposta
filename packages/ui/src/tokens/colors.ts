@@ -1,9 +1,3 @@
-/**
- * Paleta da identidade do Rastro da Aposta.
- * Os nomes são semânticos: dizem o papel da cor, não o tom.
- * Laranja (signal) só sinaliza atenção; nunca é cor de botão.
- * Texto sobre os fundos -tint usa os tons -strong, que garantem 4,5:1.
- */
 export const colorRoles = [
   'bg',
   'surface',
@@ -31,23 +25,22 @@ export type ColorRole = (typeof colorRoles)[number];
 export type Palette = Record<ColorRole, string>;
 
 export const light: Palette = {
-  bg: '#FBFAF7', // papel
+  bg: '#FBFAF7',
   surface: '#FFFFFF',
   'surface-2': '#F3F1EC',
   border: '#E4E1DA',
-  ink: '#17213A', // tinta
+  ink: '#17213A',
   muted: '#4B5565',
-  primary: '#0E7C74', // verde-água
+  primary: '#0E7C74',
   'primary-hover': '#0B635D',
   'on-primary': '#FFFFFF',
   'primary-tint': '#E2F3F0',
-  'primary-strong': '#0C6F68', // texto sobre primary-tint (5,3:1)
-  signal: '#B5520C', // sinal
+  'primary-strong': '#0C6F68',
+  signal: '#B5520C',
   'signal-tint': '#FCEEE3',
-  'signal-strong': '#A84C0B', // texto sobre signal-tint (5,0:1)
+  'signal-strong': '#A84C0B',
   trail: '#2EC4B6',
   'trail-end': '#F08A3C',
-  // Superfície escura fixa (rodapé), igual nos dois temas, no padrão dos sites da Kyoris.
   'inverse-bg': '#0A101D',
   'inverse-border': '#1E2840',
   'inverse-ink': '#EEF1F6',
@@ -55,7 +48,7 @@ export const light: Palette = {
 };
 
 export const dark: Palette = {
-  bg: '#0F1626', // noite
+  bg: '#0F1626',
   surface: '#162036',
   'surface-2': '#1D2943',
   border: '#2B3756',
@@ -80,10 +73,6 @@ export const dark: Palette = {
 export const palettes = { light, dark } as const;
 export type ThemeName = keyof typeof palettes;
 
-/**
- * Pares de texto sobre fundo que a interface usa de fato.
- * Todos precisam de contraste mínimo de 4,5:1 (WCAG AA) nos dois temas.
- */
 export const textPairs: ReadonlyArray<readonly [text: ColorRole, background: ColorRole]> = [
   ['ink', 'bg'],
   ['ink', 'surface'],

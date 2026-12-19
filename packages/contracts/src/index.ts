@@ -1,10 +1,5 @@
 import { z } from 'zod';
 
-/**
- * Contratos compartilhados entre os BFFs (client e admin) e a API.
- * Mantenha os enums alinhados com o schema Prisma em packages/database.
- */
-
 export const Platform = z.enum([
   'INSTAGRAM',
   'TIKTOK',
@@ -37,7 +32,6 @@ export type OccurrenceFormat = z.infer<typeof OccurrenceFormat>;
 export const SubmissionStatus = z.enum(['NOT_FILED', 'FILED', 'ANSWERED', 'FORWARDED', 'ARCHIVED']);
 export type SubmissionStatus = z.infer<typeof SubmissionStatus>;
 
-/** Apenas http e https; sem credenciais embutidas na URL. */
 export const PublicUrl = z
   .string()
   .trim()
@@ -106,3 +100,24 @@ export const HealthResponse = z.object({
   time: z.string(),
 });
 export type HealthResponse = z.infer<typeof HealthResponse>;
+
+export const CategoryDestinationResponse = z.object({
+  slug: z.string(),
+  name: z.string(),
+  url: z.string(),
+  isPrimary: z.boolean(),
+});
+export type CategoryDestinationResponse = z.infer<typeof CategoryDestinationResponse>;
+
+export const CategoryResponse = z.object({
+  slug: z.string(),
+  name: z.string(),
+  description: z.string(),
+  destinations: z.array(CategoryDestinationResponse),
+});
+export type CategoryResponse = z.infer<typeof CategoryResponse>;
+
+export const CategoryListResponse = z.object({
+  data: z.array(CategoryResponse),
+});
+export type CategoryListResponse = z.infer<typeof CategoryListResponse>;

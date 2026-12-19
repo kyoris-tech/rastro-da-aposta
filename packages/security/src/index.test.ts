@@ -65,10 +65,6 @@ describe('assinatura HMAC', () => {
   });
 });
 
-/**
- * Vetor fixo compartilhado entre o front (rastro-da-aposta) e a API (rastro-da-aposta-api).
- * O mesmo teste existe nos dois repositórios: se a assinatura mudar de um lado só, ele quebra.
- */
 describe('vetor de teste compartilhado', () => {
   it('gera a assinatura esperada', () => {
     const headers = signRequest({

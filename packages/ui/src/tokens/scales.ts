@@ -1,11 +1,9 @@
-/** Tipografia: Schibsted Grotesk nos títulos, IBM Plex Sans no texto, IBM Plex Mono em links e códigos. */
 export const fonts = {
   display: "'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif",
   body: "'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif",
   mono: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
 } as const;
 
-/** Escala de tamanhos. O corpo é 17 px para leitura confortável no celular. */
 export const fontSizes = {
   xs: '13px',
   sm: '14px',
@@ -31,7 +29,6 @@ export const letterSpacings = {
   wide: '0.04em',
 } as const;
 
-/** Raios de borda. */
 export const radii = {
   sm: '8px',
   md: '12px',
@@ -41,18 +38,23 @@ export const radii = {
   pill: '999px',
 } as const;
 
-/** Medidas de layout e acessibilidade. */
 export const layout = {
   'container-max': '1200px',
   'container-pad': '24px',
   'section-y': '80px',
-  'target-min': '44px', // área mínima de toque
+  'target-min': '44px',
   'target-lg': '52px',
 } as const;
 
-/** Movimento: curto e discreto; desligado quando o sistema pede menos movimento. */
 export const motion = {
   'duration-fast': '120ms',
   'duration-base': '200ms',
   'ease-out': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+} as const;
+
+export const shadows = {
+  pill: '0 12px 32px -12px rgb(15 22 38 / 0.18)',
+  card: '0 30px 70px -30px rgb(15 22 38 / 0.28)',
+  float: '0 12px 28px -14px rgb(15 22 38 / 0.35)',
+  panel: '0 18px 40px -16px rgb(15 22 38 / 0.3)',
 } as const;

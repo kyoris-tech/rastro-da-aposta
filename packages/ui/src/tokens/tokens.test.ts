@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { palettes, textPairs } from './colors.js';
 import { contrastRatio } from './contrast.js';
 import { renderThemeCss, renderTokensCss } from './css.js';
 
-const read = (file: string) => readFileSync(new URL(`../styles/${file}`, import.meta.url), 'utf8');
+const read = (file: string) => readFileSync(join(process.cwd(), 'src', 'styles', file), 'utf8');
 
 describe('tokens', () => {
   it('CSS gerado está em dia com src/tokens (rode pnpm --filter @rastro/ui tokens)', () => {

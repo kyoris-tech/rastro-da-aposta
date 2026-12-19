@@ -1,18 +1,10 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 
-/**
- * Assinatura HMAC das chamadas BFF → API.
- *
- * O BFF (client ou admin) assina método, caminho, horário, nonce e hash do corpo.
- * A API verifica a assinatura, a janela de tempo e, fora deste pacote, se o nonce já foi usado.
- */
-
 export const HEADER_KEY_ID = 'x-rastro-key';
 export const HEADER_TIMESTAMP = 'x-rastro-timestamp';
 export const HEADER_NONCE = 'x-rastro-nonce';
 export const HEADER_SIGNATURE = 'x-rastro-signature';
 
-/** Janela aceita entre o horário da assinatura e o da verificação, em segundos. */
 export const DEFAULT_TOLERANCE_SECONDS = 300;
 
 export type SignatureHeaders = {
@@ -24,12 +16,10 @@ export type SignatureHeaders = {
 
 export type SignInput = {
   method: string;
-  /** Caminho com query string, ex.: /v1/reports?x=1 */
   path: string;
   body?: string | Uint8Array;
   keyId: string;
   secret: string;
-  /** Segundos desde a época Unix. Padrão: agora. */
   timestamp?: number;
   nonce?: string;
 };
@@ -39,7 +29,6 @@ export type VerifyInput = {
   path: string;
   body?: string | Uint8Array;
   headers: Record<string, string | string[] | undefined>;
-  /** Segredos aceitos, por keyId (ex.: { client: '...', admin: '...' }). */
   secrets: Record<string, string>;
   now?: number;
   toleranceSeconds?: number;

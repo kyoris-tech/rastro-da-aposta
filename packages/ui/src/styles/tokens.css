@@ -1,5 +1,3 @@
-/* Gerado por scripts/build-tokens.ts a partir de src/tokens. Não edite à mão. */
-
 :root {
   --rastro-color-bg: #FBFAF7;
   --rastro-color-surface: #FFFFFF;
@@ -55,6 +53,10 @@
   --rastro-motion-duration-fast: 120ms;
   --rastro-motion-duration-base: 200ms;
   --rastro-motion-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rastro-shadow-pill: 0 12px 32px -12px rgb(15 22 38 / 0.18);
+  --rastro-shadow-card: 0 30px 70px -30px rgb(15 22 38 / 0.28);
+  --rastro-shadow-float: 0 12px 28px -14px rgb(15 22 38 / 0.35);
+  --rastro-shadow-panel: 0 18px 40px -16px rgb(15 22 38 / 0.3);
 }
 
 @media (prefers-color-scheme: dark) {
