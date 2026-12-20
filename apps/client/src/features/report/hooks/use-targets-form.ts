@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Platform, ReportTargetsInput } from '@rastro/contracts';
 import { validateTargets } from '../lib/validate-targets';
 import type { TargetsFieldErrors, TargetsFormValues } from '../types';
@@ -20,8 +20,24 @@ function initialValues(targets: ReportTargetsInput | null): TargetsFormValues {
 export function useTargetsForm(
   initial: ReportTargetsInput | null,
   onValid: (targets: ReportTargetsInput) => void,
+  options: {
+    draft?: TargetsFormValues | null;
+    onChange?: (values: TargetsFormValues) => void;
+  } = {},
 ) {
-  const [values, setValues] = useState<TargetsFormValues>(() => initialValues(initial));
+  const { draft = null, onChange } = options;
+  const [values, setValues] = useState<TargetsFormValues>(() => draft ?? initialValues(initial));
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const firstRender = useRef(true);
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    onChangeRef.current?.(values);
+  }, [values]);
   const [errors, setErrors] = useState<TargetsFieldErrors>({});
 
   const setPlatform = useCallback(

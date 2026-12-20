@@ -47,6 +47,9 @@ export function useReportSubmission(
         ...(narrative.trim() ? { narrative: narrative.trim() } : {}),
         ...(details.format ? { format: details.format } : {}),
         ...(details.observedAt ? { observedAt: details.observedAt } : {}),
+        ...(details.observedAt && details.observedTime
+          ? { observedTime: details.observedTime }
+          : {}),
         confirmed: true,
         ...(turnstileToken ? { turnstileToken } : {}),
       });

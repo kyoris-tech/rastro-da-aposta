@@ -108,6 +108,8 @@ export const REVIEW_LABELS = {
   format: 'Formato (opcional)',
   formatPlaceholder: 'Escolha',
   observedAt: 'Quando viu (opcional)',
+  observedTime: 'Hora (opcional)',
+  observedTimeNeedsDate: 'Escolha o dia antes da hora',
   prints: 'Prints',
   printsSoon: 'Em breve você poderá anexar prints aqui. Por enquanto, guarde-os no seu celular.',
   textTitle: 'Texto da denúncia',
@@ -163,8 +165,6 @@ export const SEND_LABELS = {
   copyOnOpenHint: 'Ao abrir, o texto já vai copiado.',
 } as const;
 
-
-
 export const PROTOCOL_DIALOG_LABELS = {
   title: 'Denúncia registrada',
   lead: 'Guarde estes dados. Eles são a única forma de voltar e atualizar esta denúncia.',
@@ -185,4 +185,10 @@ export const PROTOCOL_DIALOG_LABELS = {
     accessCode
       ? `Rastro da Aposta\nProtocolo: ${protocol}\nCódigo de acesso: ${accessCode}`
       : `Rastro da Aposta\nProtocolo: ${protocol}`,
+} as const;
+
+export const DRAFT_LABELS = {
+  restored: 'Rascunho recuperado.',
+  startOver: 'Começar de novo',
+  dismiss: 'Ok',
 } as const;

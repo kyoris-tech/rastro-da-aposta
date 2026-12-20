@@ -52,6 +52,7 @@ export const TRACKING_VIEW_LABELS = {
   promoCodes: 'Códigos',
   format: 'Formato',
   observedAt: 'Quando viu',
+  atTime: (time: string) => ` às ${time}`,
   narrative: 'Relato',
   none: 'Não informado',
   destinationsTitle: 'Onde você enviou',

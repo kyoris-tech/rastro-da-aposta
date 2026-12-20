@@ -5,6 +5,7 @@ export type ReportAudience = 'platform' | 'government';
 export interface ReportTextExtras {
   format?: OccurrenceFormat | null;
   observedAt?: string;
+  observedTime?: string;
   narrative?: string;
   protocol?: string;
 }
@@ -12,7 +13,6 @@ export interface ReportTextExtras {
 export type ReportRule = Pick<LegalRuleResponse, 'title' | 'summary'>;
 
 import { FORMAT_LABELS, PLATFORM_NAMES, REPORT_TEXT } from './labels.js';
-
 
 export interface ReportTextInput {
   audience: ReportAudience;
@@ -45,10 +45,13 @@ function formatDate(isoDate: string): string {
   return year && month && day ? `${day}/${month}/${year}` : isoDate;
 }
 
-function occurrenceLines({ format, observedAt }: ReportTextExtras): string[] {
+function occurrenceLines({ format, observedAt, observedTime }: ReportTextExtras): string[] {
+  const when = observedAt
+    ? `${formatDate(observedAt)}${observedTime ? REPORT_TEXT.atTime(observedTime) : ''}`
+    : null;
   return [
     ...(format ? [`${REPORT_TEXT.format}: ${FORMAT_LABELS[format]}`] : []),
-    ...(observedAt ? [`${REPORT_TEXT.observedAt}: ${formatDate(observedAt)}`] : []),
+    ...(when ? [`${REPORT_TEXT.observedAt}: ${when}`] : []),
   ];
 }
 

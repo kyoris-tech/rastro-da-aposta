@@ -5,6 +5,7 @@ import type { ReportTargetsInput } from '@rastro/contracts';
 import { TextField } from '@rastro/ui';
 import { MAX_LINKS, MAX_PROMO_CODES, TARGET_ERROR_KEYS } from '../constants';
 import { useTargetsForm } from '../hooks/use-targets-form';
+import type { TargetsFormValues } from '../types';
 import { TARGETS_LABELS } from '../labels';
 import { FieldError } from './FieldError';
 import { PlatformPicker } from './PlatformPicker';
@@ -16,12 +17,14 @@ const GENERAL_ERROR_ID = 'alvos-erro';
 
 export interface TargetsStepProps {
   initial: ReportTargetsInput | null;
+  draft?: TargetsFormValues | null;
+  onChange?: (values: TargetsFormValues) => void;
   onBack: () => void;
   onValid: (targets: ReportTargetsInput) => void;
 }
 
-function TargetsStepComponent({ initial, onBack, onValid }: TargetsStepProps) {
-  const form = useTargetsForm(initial, onValid);
+function TargetsStepComponent({ initial, draft, onChange, onBack, onValid }: TargetsStepProps) {
+  const form = useTargetsForm(initial, onValid, { draft, onChange });
   const { values, errors } = form;
 
   return (

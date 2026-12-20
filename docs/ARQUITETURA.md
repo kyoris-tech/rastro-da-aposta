@@ -170,6 +170,8 @@ src/
 
 - **Fluxo da denúncia** (`features/report`): etapas `category → targets → review → send` controladas por `useReportWizard` (reducer). A denúncia é gravada **somente** ao confirmar na revisão (`useReportSubmission`), com Turnstile e `confirmed: true`.
 - `clientRef` (UUID gerado no navegador) torna o registro **idempotente**: reenviar atualiza a mesma denúncia em vez de duplicar.
+- **Rascunho** (`useReportDraft`): o estado do assistente, inclusive o que está sendo digitado na etapa de perfil/links, é salvo no servidor 400 ms depois de cada alteração (e ao sair da página) e restaurado ao recarregar. O BFF guarda um token aleatório no cookie `rp_draft` (`__Host-rp_draft` em produção, 24 h, renovado a cada gravação); a API guarda o rascunho no Redis sob o hash do token, com expiração de 24 h — a expiração é a rotina de retenção. **O código de acesso nunca entra no rascunho** (só o protocolo). "Começar de novo" apaga o rascunho.
+- Data e hora em que a pessoa viu: a data é opcional e a hora só existe junto com a data. A API grava o instante no horário de Brasília (`toObservedInstant`) e guarda se a hora foi informada (`observedTimeKnown`); sem hora, nada de inventar horário no texto.
 - Após registrar, o BFF grava o cookie de acompanhamento e devolve só `{ protocol, accessCode? }`. O código de acesso aparece **uma única vez** (modal `ProtocolDialog`).
 - **Acompanhar** (`features/tracking`): login com protocolo + código; atualizações de protocolo/situação por destino (`SubmissionForm`).
 - Textos para órgãos e plataformas vêm de `@rastro/report-text`. Não monte texto de denúncia em outro lugar.
@@ -247,6 +249,7 @@ src/
     catalog/              categorias, destinos, canais e regra vigente
     reports/              registro de denúncias, listagem/detalhe e estatísticas do admin
     tracking/             protocolo, código de acesso e acompanhamento pelo cidadão
+    drafts/               rascunho da denúncia (cookie rp_draft, Redis, 24 h)
     admin-auth/           login com senha + TOTP, sessões, convites, usuários, auditoria
     health/
   worker/                 processadores BullMQ (rodam em processo separado)
@@ -316,6 +319,10 @@ Regras:
 - Bloqueio do protocolo após 5 erros por 15 min; mesma mensagem para protocolo inexistente e código errado.
 - Sessão de acompanhamento no Redis, token guardado como hash, 30 min deslizantes.
 
+**Rascunho**
+
+- Token aleatório de 32 bytes no cookie; a API só vê o hash como chave. Validação do conteúdo com `ReportDraftState` (limites de tamanho) na gravação e na leitura. Limite de 120 gravações a cada 10 min por IP.
+
 **Dados pessoais (LGPD)**
 
 - IP **nunca** é gravado em claro: só pseudonimizado e apenas onde o rate limit precisa.
@@ -364,6 +371,10 @@ Regras:
 3. API: rate limit → categoria existe → se é criação, limites de criação + Turnstile → gera protocolo e código (só na criação) → grava em transação (upsert por `clientRef`) → abre sessão de acompanhamento.
 4. BFF grava o cookie de acompanhamento e devolve `{ protocol, accessCode? }`.
 5. Client mostra o modal com protocolo e código e coloca a linha "Protocolo no Rastro da Aposta" nos textos.
+
+### Rascunho
+
+Ao abrir o assistente → `GET /api/bff/draft` (cookie `rp_draft`) → `GET /v1/drafts`. A cada alteração → `PUT /api/bff/draft` → `PUT /v1/drafts` (Redis, 24 h). "Começar de novo" → `DELETE`.
 
 ### Acompanhamento
 

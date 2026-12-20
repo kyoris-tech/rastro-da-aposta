@@ -60,7 +60,9 @@ function ReportSummary({ report }: { report: TrackingReportResponse }) {
       </Row>
       <Row label={LABELS.format}>{report.format ? FORMAT_LABELS[report.format] : LABELS.none}</Row>
       <Row label={LABELS.observedAt}>
-        {report.observedAt ? formatDay(report.observedAt) : LABELS.none}
+        {report.observedAt
+          ? `${formatDay(report.observedAt)}${report.observedTime ? LABELS.atTime(report.observedTime) : ''}`
+          : LABELS.none}
       </Row>
       <Row label={LABELS.narrative}>{report.narrative ?? LABELS.none}</Row>
     </dl>

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-const makeRule = () => ({ title: 'Medida Provisória nº 1.394/2026', summary: 'Proíbe a publicidade de apostas de quota fixa no Brasil.' });
+const makeRule = () => ({
+  title: 'Medida Provisória nº 1.394/2026',
+  summary: 'Proíbe a publicidade de apostas de quota fixa no Brasil.',
+});
 import { buildReportText, mailtoWithReport } from './build-report-text.js';
 
 const TARGETS = {
@@ -57,5 +60,25 @@ describe('mailtoWithReport', () => {
     expect(mailtoWithReport('https://help.instagram.com/', 'texto')).toBe(
       'https://help.instagram.com/',
     );
+  });
+
+  it('inclui a hora quando a pessoa informou', () => {
+    const text = buildReportText({
+      audience: 'government',
+      categoryName: 'Divulgação por perfil',
+      targets: { links: [], promoCodes: ['TESTE10'] },
+      rule: null,
+      extras: { format: 'LIVE', observedAt: '2026-12-18', observedTime: '21:30' },
+    });
+    expect(text).toContain('Visto em: 18/12/2026 às 21:30');
+    expect(
+      buildReportText({
+        audience: 'government',
+        categoryName: 'X',
+        targets: { links: [], promoCodes: ['TESTE10'] },
+        rule: null,
+        extras: { observedAt: '2026-12-18' },
+      }),
+    ).toContain('Visto em: 18/12/2026\n');
   });
 });

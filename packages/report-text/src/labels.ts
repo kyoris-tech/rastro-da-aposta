@@ -43,6 +43,7 @@ export const REPORT_TEXT = {
   narrative: 'Relato',
   format: 'Formato',
   observedAt: 'Visto em',
+  atTime: (time: string) => ` às ${time}`,
   protocol: 'Protocolo no Rastro da Aposta',
   emailSubject: 'Denúncia de publicidade de apostas',
 } as const;

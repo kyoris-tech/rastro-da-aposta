@@ -190,18 +190,27 @@ export const ObservedDate = z.iso.date().refine((value) => {
   );
 }, 'Data fora do intervalo');
 
+/** Hora aproximada (HH:MM, horário de Brasília), sempre junto de uma data. */
+export const ObservedTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Hora inválida');
+
 export const REPORT_PROTOCOL_PATTERN = /^RP-[0-9A-Z]{4}-[0-9A-Z]{4}$/;
 
-export const SaveReportDraftInput = z.object({
-  clientRef: z.uuid(),
-  categorySlug: z.string().trim().min(2).max(64),
-  targets: ReportTargetsInput,
-  narrative: z.string().trim().max(REPORT_NARRATIVE_MAX).optional(),
-  format: OccurrenceFormat.optional(),
-  observedAt: ObservedDate.optional(),
-  confirmed: z.literal(true),
-  turnstileToken: z.string().min(1).max(2048).optional(),
-});
+export const SaveReportDraftInput = z
+  .object({
+    clientRef: z.uuid(),
+    categorySlug: z.string().trim().min(2).max(64),
+    targets: ReportTargetsInput,
+    narrative: z.string().trim().max(REPORT_NARRATIVE_MAX).optional(),
+    format: OccurrenceFormat.optional(),
+    observedAt: ObservedDate.optional(),
+    observedTime: ObservedTime.optional(),
+    confirmed: z.literal(true),
+    turnstileToken: z.string().min(1).max(2048).optional(),
+  })
+  .refine((input) => !input.observedTime || Boolean(input.observedAt), {
+    message: 'Informe a data junto com a hora.',
+    path: ['observedTime'],
+  });
 export type SaveReportDraftInput = z.infer<typeof SaveReportDraftInput>;
 
 export const SaveReportDraftResponse = z.object({
@@ -273,6 +282,7 @@ export const AdminReportDetail = z.object({
   protocol: z.string().nullable(),
   format: OccurrenceFormat.nullable(),
   observedAt: z.string().nullable(),
+  observedTime: z.string().nullable(),
   submissions: z.array(z.lazy(() => AdminReportSubmission)),
   legalRule: z.lazy(() => LegalRuleResponse).nullable(),
   createdAt: z.string(),
@@ -437,6 +447,7 @@ export const TrackingReportResponse = z.object({
   createdAt: z.string(),
   format: OccurrenceFormat.nullable(),
   observedAt: z.string().nullable(),
+  observedTime: z.string().nullable(),
   profile: z.object({ platform: Platform, handle: z.string() }).nullable(),
   links: z.array(z.string()),
   promoCodes: z.array(z.string()),
@@ -497,3 +508,46 @@ export const AdminReportStats = z.object({
   topPromoCodes: z.array(z.object({ code: z.string(), count: z.number().int() })),
 });
 export type AdminReportStats = z.infer<typeof AdminReportStats>;
+
+/* ---------- Rascunho da denúncia (continuar depois de recarregar) ---------- */
+
+export const DRAFT_TOKEN_HEADER = 'x-rastro-draft';
+export const DRAFT_TTL_SECONDS = 24 * 60 * 60;
+export const DraftToken = z.string().regex(/^[A-Za-z0-9_-]{43,128}$/);
+
+export const ReportDraftStep = z.enum(['category', 'not-gambling', 'targets', 'review', 'send']);
+
+const DraftText = (max: number) => z.string().max(max);
+
+/** O que a pessoa está digitando na etapa de perfil/links/códigos, ainda sem validar. */
+export const DraftTargetsForm = z.object({
+  platform: Platform.nullable(),
+  handle: DraftText(100),
+  profileUrl: DraftText(2048),
+  links: z.array(DraftText(2048)).max(10),
+  promoCodes: z.array(DraftText(64)).max(10),
+});
+export type DraftTargetsForm = z.infer<typeof DraftTargetsForm>;
+
+export const ReportDraftState = z.object({
+  clientRef: z.uuid(),
+  step: ReportDraftStep,
+  categorySlug: z.string().max(64).nullable(),
+  targetsForm: DraftTargetsForm.nullable(),
+  targets: ReportTargetsInput.nullable(),
+  narrative: DraftText(REPORT_NARRATIVE_MAX),
+  details: z.object({
+    format: OccurrenceFormat.nullable(),
+    observedAt: z.union([z.iso.date(), z.literal('')]),
+    observedTime: z.union([ObservedTime, z.literal('')]),
+  }),
+  /** Só o protocolo: o código de acesso nunca entra no rascunho. */
+  protocol: z.string().regex(REPORT_PROTOCOL_PATTERN).nullable(),
+});
+export type ReportDraftState = z.infer<typeof ReportDraftState>;
+
+export const ReportDraftResponse = z.object({
+  draft: ReportDraftState,
+  expiresAt: z.string(),
+});
+export type ReportDraftResponse = z.infer<typeof ReportDraftResponse>;

@@ -2,9 +2,11 @@
 
 import { useCallback, useState } from 'react';
 
+import { useReportDraft } from '../hooks/use-report-draft';
 import { useReportWizard } from '../hooks/use-report-wizard';
 import type { ReportCatalog, ReportStep } from '../types';
 import { CategoryStep } from './CategoryStep';
+import { DraftNotice } from './DraftNotice';
 import { NotGamblingNotice } from './NotGamblingNotice';
 import { ReviewStep } from './ReviewStep';
 import { SendStep } from './SendStep';
@@ -35,12 +37,16 @@ export function ReportWizard({
     state,
     clientRef,
     chooseCategory,
+    editTargets,
     submitTargets,
     setNarrative,
     setDetails,
     markRegistered,
     goTo,
+    restore,
+    reset,
   } = useReportWizard(initialCategory);
+  const draft = useReportDraft({ state, restore, reset });
   const [navigated, setNavigated] = useState(false);
   const [verified, setVerified] = useState(false);
   const markVerified = useCallback(() => setVerified(true), []);
@@ -65,6 +71,9 @@ export function ReportWizard({
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6">
+      {draft.restored ? (
+        <DraftNotice onStartOver={draft.startOver} onDismiss={draft.dismiss} />
+      ) : null}
       <StepIndicator current={STEP_POSITION[state.step]} />
       <div key={state.step} className="animate-step-in">
         {state.step === 'category' ? (
@@ -80,7 +89,10 @@ export function ReportWizard({
         ) : null}
         {state.step === 'targets' ? (
           <TargetsStep
+            key={state.clientRef}
             initial={state.targets}
+            draft={state.targetsForm}
+            onChange={editTargets}
             onBack={() => navigate('category')}
             onValid={submitTargets}
           />

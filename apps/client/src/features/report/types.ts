@@ -30,6 +30,8 @@ export type SaveOutcome =
 export interface OccurrenceDetails {
   format: OccurrenceFormat | null;
   observedAt: string;
+  /** HH:MM, só quando há data. */
+  observedTime: string;
 }
 
 export interface TargetsFormValues {
@@ -46,9 +48,12 @@ export type TargetsValidation =
   { ok: true; data: ReportTargetsInput } | { ok: false; errors: TargetsFieldErrors };
 
 export interface ReportWizardState {
+  clientRef: string;
   step: ReportStep;
   categorySlug: string | null;
   targets: ReportTargetsInput | null;
+  /** O que está sendo digitado na etapa de perfil/links/códigos, para não perder ao recarregar. */
+  targetsForm: TargetsFormValues | null;
   narrative: string;
   details: OccurrenceDetails;
   registration: ReportRegistrationResult | null;

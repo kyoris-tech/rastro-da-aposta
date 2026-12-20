@@ -35,6 +35,7 @@ function generatedTexts(report: AdminReportDetail): GeneratedTextOption[] {
     narrative: report.narrative ?? undefined,
     format: report.format,
     observedAt: report.observedAt ?? undefined,
+    observedTime: report.observedTime ?? undefined,
     protocol: report.protocol ?? undefined,
   };
   const common = { categoryName: report.category.name, targets, rule: report.legalRule, extras };
@@ -62,7 +63,10 @@ export function ReportDetailView({ admin, report }: ReportDetailViewProps) {
         `@${report.profile.handle} · ${PLATFORM_LABELS[report.profile.platform] ?? report.profile.platform}`,
       ]
     : [];
-  const observedAt = report.observedAt?.split('-').reverse().join('/');
+  const observedDay = report.observedAt?.split('-').reverse().join('/');
+  const observedAt = observedDay
+    ? `${observedDay}${report.observedTime ? ` às ${report.observedTime}` : ''}`
+    : undefined;
   const textOptions = generatedTexts(report);
   return (
     <AdminShell admin={admin}>

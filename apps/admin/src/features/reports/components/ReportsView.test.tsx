@@ -98,6 +98,7 @@ describe('ReportDetailView', () => {
           protocol: 'RP-7K2M-9QXD',
           format: 'LIVE',
           observedAt: '2026-12-18',
+          observedTime: '21:30',
           legalRule: {
             slug: 'mp-1394-2026',
             title: 'Medida Provisória nº 1.394/2026',
@@ -131,7 +132,7 @@ describe('ReportDetailView', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('RP-7K2M-9QXD')).toBeInTheDocument();
     expect(screen.getByText('Live')).toBeInTheDocument();
-    expect(screen.getByText('18/12/2026')).toBeInTheDocument();
+    expect(screen.getByText('18/12/2026 às 21:30')).toBeInTheDocument();
     expect(
       within(screen.getByRole('region', { name: 'Envios aos órgãos' })).getByText('00106.1/2026'),
     ).toBeInTheDocument();

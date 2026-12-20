@@ -73,6 +73,7 @@ export function ReviewStep({
     narrative: useId(),
     format: useId(),
     observedAt: useId(),
+    observedTime: useId(),
     confirm: useId(),
     confirmError: useId(),
     status: useId(),
@@ -168,8 +169,8 @@ export function ReviewStep({
                 </SummaryRow>
               </dl>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex min-w-0 flex-col gap-1">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,0.75fr)]">
+              <div className="col-span-2 flex min-w-0 flex-col gap-1 sm:col-span-1">
                 <label htmlFor={ids.format} className="text-sm font-medium">
                   {REVIEW_LABELS.format}
                 </label>
@@ -199,8 +200,28 @@ export function ReviewStep({
                   type="date"
                   value={details.observedAt}
                   max={today}
-                  onChange={(event) => onDetailsChange({ observedAt: event.target.value })}
+                  onChange={(event) =>
+                    onDetailsChange(
+                      event.target.value
+                        ? { observedAt: event.target.value }
+                        : { observedAt: '', observedTime: '' },
+                    )
+                  }
                   className={FIELD_CLASSES}
+                />
+              </div>
+              <div className="flex min-w-0 flex-col gap-1">
+                <label htmlFor={ids.observedTime} className="text-sm font-medium">
+                  {REVIEW_LABELS.observedTime}
+                </label>
+                <input
+                  id={ids.observedTime}
+                  type="time"
+                  value={details.observedTime}
+                  disabled={!details.observedAt}
+                  title={details.observedAt ? undefined : REVIEW_LABELS.observedTimeNeedsDate}
+                  onChange={(event) => onDetailsChange({ observedTime: event.target.value })}
+                  className={`${FIELD_CLASSES} disabled:cursor-not-allowed disabled:opacity-60`}
                 />
               </div>
             </div>

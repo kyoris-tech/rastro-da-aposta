@@ -11,6 +11,7 @@ const REPORT: TrackingReportResponse = {
   createdAt: '2026-12-19T12:00:00.000Z',
   format: 'STORY',
   observedAt: '2026-12-18',
+  observedTime: '21:30',
   profile: { platform: 'INSTAGRAM', handle: 'perfil.exemplo' },
   links: [],
   promoCodes: ['EXEMPLO50'],
@@ -68,6 +69,7 @@ describe('TrackingView', () => {
       await screen.findByRole('heading', { name: 'Denúncia RP-7K2M-9QXD' }),
     ).toBeInTheDocument();
     expect(screen.getByText('Story')).toBeInTheDocument();
+    expect(screen.getByText('18/12/2026 às 21:30')).toBeInTheDocument();
 
     const form = screen.getByRole('form', { name: 'Fala.BR' });
     await user.type(within(form).getByLabelText('Protocolo em Fala.BR'), '00106.1/2026');

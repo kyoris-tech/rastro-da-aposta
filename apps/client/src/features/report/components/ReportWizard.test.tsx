@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderUi } from '@/test/render-ui';
 import { CATEGORY_STEP_LABELS, TARGETS_ERRORS } from '../labels';
-import { REPORTS_ENDPOINT } from '../api';
+import { DRAFT_ENDPOINT, REPORTS_ENDPOINT } from '../api';
 import { makeCatalog } from '../test/factories';
 import { ReportWizard } from './ReportWizard';
 
@@ -52,6 +52,7 @@ async function reachReview(user: ReturnType<typeof renderWizard>['user']) {
 }
 
 const fetchMock = vi.fn<typeof fetch>();
+const draftMock = vi.fn<typeof fetch>();
 const PROTOCOL = 'RP-7K2M-9QXD';
 const ACCESS_CODE = 'ABCD-EFGH-JKMN';
 
@@ -65,11 +66,15 @@ beforeEach(() => {
         : { protocol: PROTOCOL },
     );
   });
-  vi.stubGlobal('fetch', fetchMock);
+  draftMock.mockImplementation(async () => new Response(null, { status: 204 }));
+  vi.stubGlobal('fetch', (url: RequestInfo | URL, init?: RequestInit) =>
+    String(url) === DRAFT_ENDPOINT ? draftMock(url, init) : fetchMock(url, init),
+  );
 });
 
 afterEach(() => {
   fetchMock.mockReset();
+  draftMock.mockReset();
   vi.unstubAllGlobals();
   delete window.turnstile;
 });
@@ -323,6 +328,7 @@ describe('ReportWizard', () => {
     await reachReview(user);
     await user.selectOptions(screen.getByLabelText('Formato (opcional)'), 'STORY');
     await user.type(screen.getByLabelText('Quando viu (opcional)'), '2026-12-18');
+    await user.type(screen.getByLabelText('Hora (opcional)'), '21:30');
     await user.click(screen.getByRole('checkbox', { name: /Confirmo/ }));
     await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
 
@@ -331,14 +337,18 @@ describe('ReportWizard', () => {
     expect(within(dialog).getByText(ACCESS_CODE)).toBeInTheDocument();
     await user.click(within(dialog).getByRole('button', { name: 'Guardei, continuar' }));
 
-    expect(registeredBodies()[0]).toMatchObject({ format: 'STORY', observedAt: '2026-12-18' });
+    expect(registeredBodies()[0]).toMatchObject({
+      format: 'STORY',
+      observedAt: '2026-12-18',
+      observedTime: '21:30',
+    });
     const texts = screen
       .getAllByRole('textbox', { hidden: true })
       .map((element) => (element as HTMLTextAreaElement).value)
       .join('\n');
     expect(texts).toContain(`Protocolo no Rastro da Aposta: ${PROTOCOL}`);
     expect(texts).toContain('Formato: Story');
-    expect(texts).toContain('Visto em: 18/12/2026');
+    expect(texts).toContain('Visto em: 18/12/2026 às 21:30');
 
     await user.click(screen.getByRole('button', { name: new RegExp(PROTOCOL) }));
     expect(await screen.findByRole('dialog', { name: 'Denúncia registrada' })).toBeInTheDocument();
@@ -412,5 +422,57 @@ describe('ReportWizard', () => {
     expect(
       await screen.findByText('Muitas denúncias seguidas. Tente de novo em alguns minutos.'),
     ).toBeInTheDocument();
+  });
+
+  it('volta de onde parou quando há rascunho e permite começar de novo', async () => {
+    draftMock.mockImplementation(async (_url, init) =>
+      !init?.method
+        ? Response.json({
+            draft: {
+              clientRef: '6f1c2b8e-3c1a-4b7e-9a8f-2d4e5f6a7b8c',
+              step: 'targets',
+              categorySlug: 'divulgacao-perfil',
+              targetsForm: {
+                platform: 'INSTAGRAM',
+                handle: 'perfil.rascunho',
+                profileUrl: '',
+                links: [''],
+                promoCodes: [''],
+              },
+              targets: null,
+              narrative: '',
+              details: { format: null, observedAt: '', observedTime: '' },
+              protocol: null,
+            },
+            expiresAt: '2026-12-20T12:00:00.000Z',
+          })
+        : new Response(null, { status: 204 }),
+    );
+    const { user } = renderWizard();
+    expect(await screen.findByText(/Rascunho recuperado/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Nome do perfil')).toHaveValue('perfil.rascunho');
+
+    await user.click(screen.getByRole('button', { name: 'Começar de novo' }));
+    expect(screen.queryByText(/Rascunho recuperado/)).not.toBeInTheDocument();
+    expect(draftMock).toHaveBeenCalledWith(
+      DRAFT_ENDPOINT,
+      expect.objectContaining({ method: 'DELETE' }),
+    );
+  });
+
+  it('salva o rascunho enquanto a pessoa preenche, sem o código de acesso', async () => {
+    const { user } = renderWizard('divulgacao-perfil');
+    await reachReview(user);
+    await vi.waitFor(() => {
+      const saves = draftMock.mock.calls.filter(([, init]) => init?.method === 'PUT');
+      expect(saves.length).toBeGreaterThan(0);
+    });
+    await confirmAndRegister(user);
+    await vi.waitFor(() => {
+      const last = draftMock.mock.calls.filter(([, init]) => init?.method === 'PUT').at(-1);
+      const body = JSON.parse(String(last?.[1]?.body));
+      expect(body).toMatchObject({ step: 'send', protocol: PROTOCOL });
+      expect(JSON.stringify(body)).not.toContain(ACCESS_CODE);
+    });
   });
 });
