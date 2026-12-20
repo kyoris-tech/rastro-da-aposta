@@ -8,7 +8,23 @@ export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   mono?: boolean;
   hideLabel?: boolean;
   wrapperClassName?: string;
+  fieldSize?: TextFieldSize;
 }
+
+export type TextFieldSize = 'sm' | 'md';
+
+const FIELD_SIZE_CLASSES: Record<
+  TextFieldSize,
+  { wrapper: string; label: string; input: string; note: string }
+> = {
+  sm: { wrapper: 'gap-1', label: 'text-sm', input: 'h-10 px-3 text-sm', note: 'text-xs' },
+  md: {
+    wrapper: 'gap-1.5',
+    label: 'text-[15px]',
+    input: 'h-target-lg px-3.5 text-base',
+    note: 'text-sm',
+  },
+};
 
 function TextFieldComponent({
   label,
@@ -19,8 +35,10 @@ function TextFieldComponent({
   id,
   className,
   wrapperClassName,
+  fieldSize = 'md',
   ...props
 }: TextFieldProps) {
+  const sizes = FIELD_SIZE_CLASSES[fieldSize];
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const hintId = hint ? `${inputId}-hint` : undefined;
@@ -28,8 +46,8 @@ function TextFieldComponent({
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className={cn('flex flex-col gap-1.5', wrapperClassName)}>
-      <label htmlFor={inputId} className={cn('text-[15px] font-medium', hideLabel && 'sr-only')}>
+    <div className={cn('flex flex-col', sizes.wrapper, wrapperClassName)}>
+      <label htmlFor={inputId} className={cn('font-medium', sizes.label, hideLabel && 'sr-only')}>
         {label}
       </label>
       <input
@@ -37,7 +55,8 @@ function TextFieldComponent({
         aria-describedby={describedBy}
         aria-invalid={error ? true : undefined}
         className={cn(
-          'h-target-lg w-full rounded-md border bg-surface px-3.5 text-base text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-muted/80 hover:border-muted/60',
+          'w-full rounded-md border bg-surface text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-muted/80 hover:border-muted/60',
+          sizes.input,
           error ? 'border-signal' : 'border-border',
           mono && 'font-mono',
           className,
@@ -45,12 +64,15 @@ function TextFieldComponent({
         {...props}
       />
       {hint ? (
-        <p id={hintId} className="m-0 text-sm text-muted">
+        <p id={hintId} className={cn('m-0 text-muted', sizes.note)}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="m-0 animate-fade-in text-sm font-medium text-signal-strong">
+        <p
+          id={errorId}
+          className={cn('m-0 animate-fade-in font-medium text-signal-strong', sizes.note)}
+        >
           {error}
         </p>
       ) : null}

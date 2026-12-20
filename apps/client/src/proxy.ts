@@ -22,6 +22,7 @@ export function proxy(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
   const csp = buildContentSecurityPolicy(nonce, process.env.NODE_ENV !== 'production', {
     turnstile: true,
+    secureTransport: request.nextUrl.protocol === 'https:',
   });
 
   const requestHeaders = new Headers(request.headers);

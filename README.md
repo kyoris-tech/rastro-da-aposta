@@ -1,5 +1,7 @@
 # Rastro da Aposta
 
+> Antes de desenvolver, leia [docs/ARQUITETURA.md](docs/ARQUITETURA.md): arquitetura e regras do front e do back.
+
 Plataforma gratuita da Kyoris Tech para montar denúncias sobre publicidade de apostas e encaminhá-las ao Fala.BR e aos canais certos, com acompanhamento por protocolo.
 
 ## Estrutura
@@ -38,11 +40,11 @@ Teste a ligação: `http://localhost:3000/api/bff/ping` deve responder `{"status
 
 ## Comandos
 
-| Comando | O que faz |
-| --- | --- |
-| `pnpm dev` | sobe client e admin |
-| `pnpm build` | build de tudo, com cache do Turborepo |
-| `pnpm lint` / `pnpm typecheck` / `pnpm test` | verificações |
+| Comando                                      | O que faz                             |
+| -------------------------------------------- | ------------------------------------- |
+| `pnpm dev`                                   | sobe client e admin                   |
+| `pnpm build`                                 | build de tudo, com cache do Turborepo |
+| `pnpm lint` / `pnpm typecheck` / `pnpm test` | verificações                          |
 
 ## Design system (`@rastro/ui`)
 

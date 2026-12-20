@@ -15,7 +15,7 @@ function StepIndicatorComponent({ current }: StepIndicatorProps) {
         {STEP_LABELS.current(current + 1, total)} ·{' '}
         <span className="font-semibold text-ink">{STEP_LABELS.items[current]}</span>
       </p>
-      <ol className="m-0 grid list-none grid-cols-3 gap-2 p-0">
+      <ol className="m-0 grid list-none grid-cols-4 gap-2 p-0">
         {STEP_LABELS.items.map((label, index) => (
           <li key={label} aria-current={index === current ? 'step' : undefined} className="min-w-0">
             <span className="block h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">

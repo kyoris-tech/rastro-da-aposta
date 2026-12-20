@@ -1,6 +1,8 @@
 import { memo, useMemo, type CSSProperties } from 'react';
+import { Button } from '@rastro/ui';
 import type { CategoryResponse, LegalRuleResponse, ReportTargetsInput } from '@rastro/contracts';
 import { SEND_LABELS } from '../labels';
+import type { ReportTextExtras } from '../types';
 import { buildReportText } from '../lib/build-report-text';
 import { DestinationCard } from './DestinationCard';
 
@@ -10,15 +12,19 @@ const FALA_BR = 'fala-br';
 export interface GovernmentDestinationProps {
   category: CategoryResponse;
   targets: ReportTargetsInput;
+  extras?: ReportTextExtras;
   rule: LegalRuleResponse | null;
   style?: CSSProperties;
+  onReportProtocol?: () => void;
 }
 
 function GovernmentDestinationComponent({
   category,
   targets,
+  extras,
   rule,
   style,
+  onReportProtocol,
 }: GovernmentDestinationProps) {
   const destinations = category.destinations.filter(
     (destination) => !PLATFORM_DESTINATIONS.has(destination.slug),
@@ -26,8 +32,15 @@ function GovernmentDestinationComponent({
   const primary = destinations.find((destination) => destination.isPrimary) ?? destinations[0];
   const others = destinations.filter((destination) => destination !== primary);
   const text = useMemo(
-    () => buildReportText({ audience: 'government', categoryName: category.name, targets, rule }),
-    [category.name, targets, rule],
+    () =>
+      buildReportText({
+        audience: 'government',
+        categoryName: category.name,
+        targets,
+        rule,
+        extras,
+      }),
+    [category.name, targets, rule, extras],
   );
 
   if (!primary) {
@@ -51,6 +64,13 @@ function GovernmentDestinationComponent({
       primaryLink
       text={text}
       style={style}
+      extraAction={
+        onReportProtocol ? (
+          <Button variant="ghost" size="sm" shape="pill" onClick={onReportProtocol}>
+            {SEND_LABELS.reportProtocol}
+          </Button>
+        ) : undefined
+      }
       footer={
         others.length > 0 ? (
           <p className="m-0 mt-3 border-t border-border pt-3 text-sm text-muted">

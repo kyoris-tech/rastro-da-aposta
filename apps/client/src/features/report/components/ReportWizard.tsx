@@ -6,6 +6,7 @@ import { useReportWizard } from '../hooks/use-report-wizard';
 import type { ReportCatalog, ReportStep } from '../types';
 import { CategoryStep } from './CategoryStep';
 import { NotGamblingNotice } from './NotGamblingNotice';
+import { ReviewStep } from './ReviewStep';
 import { SendStep } from './SendStep';
 import { StepIndicator } from './StepIndicator';
 import { TargetsStep } from './TargetsStep';
@@ -15,6 +16,7 @@ const STEP_POSITION: Record<ReportStep, number> = {
   'not-gambling': 0,
   targets: 1,
   review: 2,
+  send: 3,
 };
 
 export interface ReportWizardProps {
@@ -29,8 +31,16 @@ export function ReportWizard({
   turnstileSiteKey = null,
 }: ReportWizardProps) {
   const { categories, channels, rule } = catalog;
-  const { state, clientRef, chooseCategory, submitTargets, goTo } =
-    useReportWizard(initialCategory);
+  const {
+    state,
+    clientRef,
+    chooseCategory,
+    submitTargets,
+    setNarrative,
+    setDetails,
+    markRegistered,
+    goTo,
+  } = useReportWizard(initialCategory);
   const [navigated, setNavigated] = useState(false);
   const [verified, setVerified] = useState(false);
   const markVerified = useCallback(() => setVerified(true), []);
@@ -76,13 +86,31 @@ export function ReportWizard({
           />
         ) : null}
         {state.step === 'review' && state.targets && category ? (
-          <SendStep
+          <ReviewStep
             clientRef={clientRef}
+            category={category}
+            targets={state.targets}
+            narrative={state.narrative}
+            details={state.details}
+            rule={rule}
             turnstileSiteKey={turnstileSiteKey}
             verified={verified}
             onVerified={markVerified}
+            onNarrativeChange={setNarrative}
+            onDetailsChange={setDetails}
+            onRegistered={markRegistered}
+            onEditCategory={() => navigate('category')}
+            onEditTargets={() => navigate('targets')}
+            onBack={() => navigate('targets')}
+          />
+        ) : null}
+        {state.step === 'send' && state.targets && category && state.registration ? (
+          <SendStep
             category={category}
             targets={state.targets}
+            narrative={state.narrative}
+            details={state.details}
+            registration={state.registration}
             channels={channels}
             rule={rule}
             onEditCategory={() => navigate('category')}

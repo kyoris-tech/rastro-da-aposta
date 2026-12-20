@@ -2,14 +2,16 @@
 
 import { memo } from 'react';
 import type { ReportTargetsInput } from '@rastro/contracts';
-import { Button, CheckIcon, cn } from '@rastro/ui';
+import { Button, CheckIcon } from '@rastro/ui';
 import { platformLabel } from '../constants';
 import { SEND_LABELS } from '../labels';
-import type { RegistrationStatus } from '../types';
+
+const CHECK_SIZE = 15;
 
 export interface SummaryBarProps {
-  registration: RegistrationStatus;
-  onRetry: () => void;
+  registered?: boolean;
+  protocol?: string;
+  onShowProtocol?: () => void;
   categoryName: string;
   targets: ReportTargetsInput;
   onEditCategory: () => void;
@@ -24,40 +26,10 @@ function SummaryChip({ children }: { children: string }) {
   );
 }
 
-const REGISTRATION_TONE: Record<RegistrationStatus, string> = {
-  verifying: 'text-muted',
-  saving: 'text-muted',
-  'rate-limited': 'text-signal-strong',
-  saved: 'text-primary-strong',
-  error: 'text-signal-strong',
-};
-
-function RegistrationBadge({
-  status,
-  onRetry,
-}: {
-  status: RegistrationStatus;
-  onRetry: () => void;
-}) {
-  return (
-    <p
-      role="status"
-      className={cn('m-0 flex items-center gap-1.5 text-sm font-medium', REGISTRATION_TONE[status])}
-    >
-      {status === 'saved' ? <CheckIcon aria-hidden className="size-4 animate-pop-in" /> : null}
-      {SEND_LABELS.registration[status]}
-      {status === 'error' || status === 'rate-limited' ? (
-        <Button variant="ghost" size="sm" onClick={onRetry} className="px-2 text-primary-strong">
-          {SEND_LABELS.registration.retry}
-        </Button>
-      ) : null}
-    </p>
-  );
-}
-
 function SummaryBarComponent({
-  registration,
-  onRetry,
+  registered = false,
+  protocol,
+  onShowProtocol,
   categoryName,
   targets,
   onEditCategory,
@@ -69,6 +41,29 @@ function SummaryBarComponent({
         aria-label={SEND_LABELS.summaryLabel}
         className="m-0 flex min-w-0 flex-1 list-none flex-wrap gap-2 p-0"
       >
+        {registered && protocol && onShowProtocol ? (
+          <li className="flex">
+            <button
+              type="button"
+              onClick={onShowProtocol}
+              className="flex items-center gap-1 rounded-full bg-primary-tint px-3 py-1 text-sm font-semibold text-primary-strong hover:bg-primary/20"
+            >
+              <CheckIcon size={CHECK_SIZE} aria-hidden="true" />
+              <span className="sr-only">{SEND_LABELS.registered}, ver protocolo </span>
+              <span className="font-mono">{protocol}</span>
+            </button>
+          </li>
+        ) : registered ? (
+          <li className="flex">
+            <span
+              role="status"
+              className="flex items-center gap-1 rounded-full bg-primary-tint px-3 py-1 text-sm font-semibold text-primary-strong"
+            >
+              <CheckIcon size={CHECK_SIZE} aria-hidden="true" />
+              {SEND_LABELS.registered}
+            </span>
+          </li>
+        ) : null}
         <SummaryChip>{categoryName}</SummaryChip>
         {targets.profile ? (
           <SummaryChip>{`@${targets.profile.handle} · ${platformLabel(targets.profile.platform)}`}</SummaryChip>
@@ -80,7 +75,6 @@ function SummaryBarComponent({
           <SummaryChip>{SEND_LABELS.promoCodes(targets.promoCodes.length)}</SummaryChip>
         ) : null}
       </ul>
-      <RegistrationBadge status={registration} onRetry={onRetry} />
       <div className="flex flex-wrap gap-1">
         <Button
           variant="ghost"

@@ -52,3 +52,6 @@ GEMINI.md
 .sourcegraph/
 .zed/
 .ai/
+
+# Redis local
+dump.rdb

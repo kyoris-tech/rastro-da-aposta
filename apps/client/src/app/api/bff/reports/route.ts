@@ -1,8 +1,13 @@
 import { NextResponse } from 'next/server';
-import { SaveReportDraftInput, SaveReportDraftResponse } from '@rastro/contracts';
+import {
+  type ReportRegistrationResult,
+  SaveReportDraftInput,
+  SaveReportDraftResponse,
+} from '@rastro/contracts';
 import { backendUnavailable, invalidInput } from '@/lib/http/bff-response';
 import { backendFetch } from '@/lib/http/backend-client';
 import { clientIpFrom } from '@/lib/http/client-ip';
+import { attachTrackingSession } from '@/lib/http/tracking-session';
 
 const RETRY_AFTER_HEADER = 'retry-after';
 
@@ -30,7 +35,12 @@ export async function POST(request: Request) {
       );
     }
     const saved = SaveReportDraftResponse.safeParse(await response.json());
-    return saved.success ? NextResponse.json(saved.data) : backendUnavailable();
+    if (!saved.success) {
+      return backendUnavailable();
+    }
+    const { protocol, accessCode, trackingToken, trackingExpiresAt } = saved.data;
+    const result: ReportRegistrationResult = { protocol, ...(accessCode ? { accessCode } : {}) };
+    return attachTrackingSession(NextResponse.json(result), trackingToken, trackingExpiresAt);
   } catch {
     return backendUnavailable();
   }

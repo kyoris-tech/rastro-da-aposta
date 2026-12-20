@@ -5,6 +5,7 @@ import { NONCE_HEADER } from '@rastro/security/headers';
 import { themeInitScript } from '@rastro/ui';
 import { ADMIN_TITLE } from '@/config/site';
 import '@/lib/fonts';
+import { QueryProvider } from '@/lib/query/QueryProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -28,7 +29,9 @@ export default async function RootLayout({ children }: RootLayoutProps) {
           dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 }

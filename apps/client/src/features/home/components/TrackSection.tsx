@@ -11,10 +11,6 @@ function TrackSectionComponent() {
     <section id={HOME_SECTION_IDS.tracking} aria-labelledby={TITLE_ID}>
       <Container className="py-20 md:py-28">
         <div className="reveal relative isolate flex flex-wrap items-center gap-10 overflow-hidden rounded-3xl border border-signal/25 bg-signal-tint p-7 sm:p-12 lg:p-14">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-20 -z-10 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--rastro-color-trail-end)_45%,transparent),transparent_70%)]"
-          />
           <div className="min-w-0 flex-[1_1_340px]">
             <h2
               id={TITLE_ID}

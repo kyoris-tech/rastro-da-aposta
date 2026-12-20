@@ -102,7 +102,7 @@ export const TrackingSessionInput = z.object({
     .trim()
     .toUpperCase()
     .regex(/^RP-[0-9A-Z]{4}-[0-9A-Z]{4}$/, 'Protocolo inválido'),
-  accessCode: z.string().min(8).max(64),
+  accessCode: z.string().trim().min(8).max(64),
 });
 export type TrackingSessionInput = z.infer<typeof TrackingSessionInput>;
 
@@ -179,10 +179,27 @@ export const ReportStatus = z.enum([
 ]);
 export type ReportStatus = z.infer<typeof ReportStatus>;
 
+export const REPORT_NARRATIVE_MAX = 2000;
+
+export const ObservedDate = z.iso.date().refine((value) => {
+  const date = new Date(`${value}T12:00:00Z`);
+  const now = Date.now();
+  return (
+    date.getTime() <= now + 24 * 60 * 60 * 1000 &&
+    date.getTime() >= now - 5 * 365 * 24 * 60 * 60 * 1000
+  );
+}, 'Data fora do intervalo');
+
+export const REPORT_PROTOCOL_PATTERN = /^RP-[0-9A-Z]{4}-[0-9A-Z]{4}$/;
+
 export const SaveReportDraftInput = z.object({
   clientRef: z.uuid(),
   categorySlug: z.string().trim().min(2).max(64),
   targets: ReportTargetsInput,
+  narrative: z.string().trim().max(REPORT_NARRATIVE_MAX).optional(),
+  format: OccurrenceFormat.optional(),
+  observedAt: ObservedDate.optional(),
+  confirmed: z.literal(true),
   turnstileToken: z.string().min(1).max(2048).optional(),
 });
 export type SaveReportDraftInput = z.infer<typeof SaveReportDraftInput>;
@@ -190,12 +207,31 @@ export type SaveReportDraftInput = z.infer<typeof SaveReportDraftInput>;
 export const SaveReportDraftResponse = z.object({
   id: z.uuid(),
   status: ReportStatus,
+  protocol: z.string().regex(REPORT_PROTOCOL_PATTERN),
+  accessCode: z.string().optional(),
+  trackingToken: z.string().min(32),
+  trackingExpiresAt: z.string(),
 });
+
+export const ReportRegistrationResult = z.object({
+  protocol: z.string().regex(REPORT_PROTOCOL_PATTERN),
+  accessCode: z.string().optional(),
+});
+export type ReportRegistrationResult = z.infer<typeof ReportRegistrationResult>;
 export type SaveReportDraftResponse = z.infer<typeof SaveReportDraftResponse>;
+
+export const ADMIN_PAGE_SIZES = [10, 20, 50] as const;
+export const ADMIN_DEFAULT_PAGE_SIZE = 20;
 
 export const AdminReportListQuery = z.object({
   page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce
+    .number()
+    .int()
+    .refine((value) => (ADMIN_PAGE_SIZES as readonly number[]).includes(value))
+    .default(ADMIN_DEFAULT_PAGE_SIZE),
   status: ReportStatus.optional(),
+  q: z.string().trim().min(2).max(64).optional(),
 });
 export type AdminReportListQuery = z.infer<typeof AdminReportListQuery>;
 
@@ -207,6 +243,7 @@ const AdminReportProfile = z.object({
 
 export const AdminReportSummary = z.object({
   id: z.uuid(),
+  protocol: z.string().nullable(),
   status: ReportStatus,
   categoryName: z.string(),
   profile: AdminReportProfile.nullable(),
@@ -232,7 +269,231 @@ export const AdminReportDetail = z.object({
   profile: AdminReportProfile.nullable(),
   links: z.array(z.string()),
   promoCodes: z.array(z.string()),
+  narrative: z.string().nullable(),
+  protocol: z.string().nullable(),
+  format: OccurrenceFormat.nullable(),
+  observedAt: z.string().nullable(),
+  submissions: z.array(z.lazy(() => AdminReportSubmission)),
+  legalRule: z.lazy(() => LegalRuleResponse).nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
 export type AdminReportDetail = z.infer<typeof AdminReportDetail>;
+
+export const AdminRole = z.enum(['ADMIN', 'ANALYST', 'AUDITOR']);
+export type AdminRole = z.infer<typeof AdminRole>;
+
+export const AdminUserStatus = z.enum(['pending', 'active', 'disabled']);
+export type AdminUserStatus = z.infer<typeof AdminUserStatus>;
+
+export const AdminUsername = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(/^[a-z0-9._-]{3,32}$/);
+
+export const AdminPassword = z.string().min(12).max(128);
+
+export const TotpCode = z
+  .string()
+  .trim()
+  .transform((value) => value.replace(/\s+/g, ''))
+  .pipe(z.string().regex(/^\d{6}$/));
+
+export const AdminLoginInput = z.object({
+  username: AdminUsername,
+  password: z.string().min(1).max(128),
+  code: TotpCode,
+});
+export type AdminLoginInput = z.infer<typeof AdminLoginInput>;
+
+export const AdminProfile = z.object({
+  id: z.uuid(),
+  username: z.string(),
+  displayName: z.string(),
+  role: AdminRole,
+});
+export type AdminProfile = z.infer<typeof AdminProfile>;
+
+export const AdminSessionResponse = z.object({
+  token: z.string().min(32),
+  expiresAt: z.string(),
+  user: AdminProfile,
+});
+export type AdminSessionResponse = z.infer<typeof AdminSessionResponse>;
+
+export const AdminPasswordTicket = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+
+export const AdminLoginResponse = z.discriminatedUnion('status', [
+  AdminSessionResponse.extend({ status: z.literal('signed_in') }),
+  z.object({ status: z.literal('password_change_required'), ticket: AdminPasswordTicket }),
+]);
+export type AdminLoginResponse = z.infer<typeof AdminLoginResponse>;
+
+export const AdminForcedPasswordInput = z.object({
+  ticket: AdminPasswordTicket,
+  password: AdminPassword,
+});
+export type AdminForcedPasswordInput = z.infer<typeof AdminForcedPasswordInput>;
+
+export const AdminChangePasswordInput = z.object({
+  currentPassword: z.string().min(1).max(128),
+  password: AdminPassword,
+  code: TotpCode,
+});
+export type AdminChangePasswordInput = z.infer<typeof AdminChangePasswordInput>;
+
+export const AdminDisplayName = z.string().trim().min(2).max(80);
+
+export const UpdateAdminProfileInput = z.object({ displayName: AdminDisplayName });
+export type UpdateAdminProfileInput = z.infer<typeof UpdateAdminProfileInput>;
+
+export const AdminActivationToken = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+
+export const AdminActivationInfo = z.object({
+  username: z.string(),
+  displayName: z.string(),
+  otpauthUri: z.string().startsWith('otpauth://totp/'),
+  secret: z.string(),
+});
+export type AdminActivationInfo = z.infer<typeof AdminActivationInfo>;
+
+export const AdminActivateInput = z.object({
+  token: AdminActivationToken,
+  password: AdminPassword,
+  code: TotpCode,
+});
+export type AdminActivateInput = z.infer<typeof AdminActivateInput>;
+
+export const AdminUserSummary = AdminProfile.extend({
+  status: AdminUserStatus,
+  mustChangePassword: z.boolean(),
+  lastLoginAt: z.string().nullable(),
+  createdAt: z.string(),
+});
+export type AdminUserSummary = z.infer<typeof AdminUserSummary>;
+
+export const AdminUserListResponse = z.object({ data: z.array(AdminUserSummary) });
+export type AdminUserListResponse = z.infer<typeof AdminUserListResponse>;
+
+export const CreateAdminUserInput = z.object({
+  username: AdminUsername,
+  displayName: AdminDisplayName,
+  role: AdminRole,
+});
+export type CreateAdminUserInput = z.infer<typeof CreateAdminUserInput>;
+
+export const UpdateAdminUserInput = z
+  .object({
+    role: AdminRole.optional(),
+    active: z.boolean().optional(),
+    displayName: AdminDisplayName.optional(),
+  })
+  .refine(
+    (value) =>
+      value.role !== undefined || value.active !== undefined || value.displayName !== undefined,
+  );
+export type UpdateAdminUserInput = z.infer<typeof UpdateAdminUserInput>;
+
+export const AdminInviteResponse = z.object({
+  user: AdminUserSummary,
+  activationUrl: z.url(),
+  expiresAt: z.string(),
+});
+export type AdminInviteResponse = z.infer<typeof AdminInviteResponse>;
+
+export const ADMIN_SESSION_HEADER = 'x-rastro-admin-session';
+
+export const TRACKING_SESSION_HEADER = 'x-rastro-tracking-session';
+
+export const TrackingSessionResponse = z.object({
+  token: z.string().min(32),
+  expiresAt: z.string(),
+});
+export type TrackingSessionResponse = z.infer<typeof TrackingSessionResponse>;
+
+export const DestinationSlug = z.string().regex(/^[a-z0-9-]{2,64}$/);
+
+export const TrackingSubmission = z.object({
+  protocol: z.string().nullable(),
+  status: SubmissionStatus,
+  filedAt: z.string().nullable(),
+  updatedAt: z.string(),
+});
+export type TrackingSubmission = z.infer<typeof TrackingSubmission>;
+
+export const TrackingDestination = z.object({
+  slug: z.string(),
+  name: z.string(),
+  kind: z.string(),
+  url: z.string(),
+  submission: TrackingSubmission.nullable(),
+});
+export type TrackingDestination = z.infer<typeof TrackingDestination>;
+
+export const TrackingReportResponse = z.object({
+  protocol: z.string(),
+  categoryName: z.string(),
+  createdAt: z.string(),
+  format: OccurrenceFormat.nullable(),
+  observedAt: z.string().nullable(),
+  profile: z.object({ platform: Platform, handle: z.string() }).nullable(),
+  links: z.array(z.string()),
+  promoCodes: z.array(z.string()),
+  narrative: z.string().nullable(),
+  destinations: z.array(TrackingDestination),
+});
+export type TrackingReportResponse = z.infer<typeof TrackingReportResponse>;
+
+export const AdminReportSubmission = z.object({
+  destinationName: z.string(),
+  protocol: z.string().nullable(),
+  status: SubmissionStatus,
+  filedAt: z.string().nullable(),
+});
+export type AdminReportSubmission = z.infer<typeof AdminReportSubmission>;
+
+export const ADMIN_STATS_PERIODS = [7, 30, 90] as const;
+
+export const AdminReportStatsQuery = z.object({
+  days: z.coerce
+    .number()
+    .int()
+    .refine((value) => (ADMIN_STATS_PERIODS as readonly number[]).includes(value))
+    .default(30),
+});
+export type AdminReportStatsQuery = z.infer<typeof AdminReportStatsQuery>;
+
+const StatsCount = z.object({ key: z.string(), label: z.string(), count: z.number().int() });
+export type StatsCount = z.infer<typeof StatsCount>;
+
+export const AdminReportStats = z.object({
+  days: z.number().int(),
+  generatedAt: z.string(),
+  totals: z.object({
+    all: z.number().int(),
+    period: z.number().int(),
+    previousPeriod: z.number().int(),
+    today: z.number().int(),
+    awaitingReview: z.number().int(),
+    withSubmission: z.number().int(),
+  }),
+  daily: z.array(z.object({ date: z.string(), count: z.number().int() })),
+  byStatus: z.array(StatsCount),
+  byCategory: z.array(StatsCount),
+  byPlatform: z.array(StatsCount),
+  byFormat: z.array(StatsCount),
+  submissions: z.array(
+    z.object({
+      destination: z.string(),
+      filed: z.number().int(),
+      answered: z.number().int(),
+      withProtocol: z.number().int(),
+    }),
+  ),
+  topProfiles: z.array(
+    z.object({ platform: Platform, handle: z.string(), count: z.number().int() }),
+  ),
+  topPromoCodes: z.array(z.object({ code: z.string(), count: z.number().int() })),
+});
+export type AdminReportStats = z.infer<typeof AdminReportStats>;

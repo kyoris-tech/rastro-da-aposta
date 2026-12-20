@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { makeRule } from '../test/factories';
-import { buildReportText, mailtoWithReport } from './build-report-text';
+const makeRule = () => ({ title: 'Medida Provisória nº 1.394/2026', summary: 'Proíbe a publicidade de apostas de quota fixa no Brasil.' });
+import { buildReportText, mailtoWithReport } from './build-report-text.js';
 
 const TARGETS = {
   profile: {

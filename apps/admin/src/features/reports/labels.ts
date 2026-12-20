@@ -1,4 +1,4 @@
-import type { ReportStatus } from '@rastro/contracts';
+import type { OccurrenceFormat, ReportStatus, SubmissionStatus } from '@rastro/contracts';
 
 export const STATUS_LABELS: Record<ReportStatus, string> = {
   DRAFT: 'Rascunho',
@@ -26,24 +26,38 @@ export const PLATFORM_LABELS: Record<string, string> = {
 
 export const REPORTS_LABELS = {
   title: 'Denúncias recebidas',
-  lead: 'Cada denúncia é registrada quando a pessoa chega na etapa de revisão. Edições atualizam o mesmo registro.',
-  back: 'Voltar ao painel',
+  back: 'Voltar ao início',
   total: (count: number) => (count === 1 ? '1 denúncia' : `${count} denúncias`),
   filterLabel: 'Filtrar por situação',
   allStatuses: 'Todas',
   empty: 'Nenhuma denúncia por aqui ainda.',
+  unavailable: 'Não foi possível carregar as denúncias agora. Tente de novo em instantes.',
+  loading: 'Carregando…',
   columns: {
     date: 'Recebida em',
+    protocol: 'Protocolo',
     category: 'Categoria',
     profile: 'Perfil',
     links: 'Links',
     codes: 'Códigos',
     status: 'Situação',
+    open: 'Detalhe',
   },
   noProfile: 'Sem perfil',
   open: 'Abrir',
   previous: 'Anterior',
   next: 'Próxima',
+  pagination: 'Páginas',
+  goToPage: (page: number) => `Página ${page}`,
+  range: (from: number, to: number, total: number) => `${from}–${to} de ${total}`,
+  perPage: 'Por página',
+  perPageOption: (size: number) => `${size} por página`,
+  searchLabel: 'Buscar por protocolo, perfil ou código',
+  searchPlaceholder: 'RP-XXXX-XXXX, @perfil ou código',
+  search: 'Buscar',
+  clearSearch: 'Limpar',
+  emptySearch: (q: string) => `Nada encontrado para “${q}”.`,
+  openReport: (protocol: string) => `Abrir denúncia ${protocol}`,
   pageOf: (page: number, pages: number) => `Página ${page} de ${pages}`,
 } as const;
 
@@ -56,7 +70,48 @@ export const REPORT_DETAIL_LABELS = {
   profile: 'Perfil',
   links: 'Links divulgados',
   codes: 'Códigos promocionais',
+  narrative: 'Relato de quem denunciou',
+  noNarrative: 'Sem relato.',
+  protocol: 'Protocolo',
+  noProtocol: 'Sem protocolo',
+  format: 'Formato',
+  observedAt: 'Vista em',
+  notInformed: 'Não informado',
+  submissions: 'Envios aos órgãos',
+  noSubmissions: 'Quem denunciou ainda não informou nenhum envio.',
+  submissionProtocol: (protocol: string | null) => protocol ?? 'sem protocolo',
+  filedAt: (date: string) => `desde ${date}`,
   none: 'Nenhum informado',
   externalLinkNote: 'Abra links suspeitos só em ambiente isolado.',
   notFound: 'Denúncia não encontrada.',
+  unavailable: 'Não foi possível carregar a denúncia agora.',
+  generatedText: 'Texto gerado',
+  audience: 'Para quem é o texto',
+  governmentAudience: 'Órgão público',
+  platformAudience: (platform: string) => `Plataforma (${platform})`,
+  copy: 'Copiar',
+  copied: 'Copiado',
+  copyError: 'Não deu para copiar. Selecione e copie à mão.',
+  legalRule: 'Regra na data',
+  noLegalRule: 'Nenhuma cadastrada',
 } as const;
+
+export const FORMAT_LABELS: Record<OccurrenceFormat, string> = {
+  STORY: 'Story',
+  POST: 'Post',
+  VIDEO_POST: 'Vídeo ou reels',
+  LIVE: 'Live',
+  AD: 'Anúncio patrocinado',
+  GROUP_OR_CHANNEL: 'Grupo ou canal',
+  WEBSITE: 'Site',
+  APP: 'Aplicativo',
+  OTHER: 'Outro',
+};
+
+export const SUBMISSION_STATUS_LABELS: Record<SubmissionStatus, string> = {
+  NOT_FILED: 'Não enviada',
+  FILED: 'Enviada',
+  ANSWERED: 'Respondida',
+  FORWARDED: 'Encaminhada',
+  ARCHIVED: 'Arquivada',
+};

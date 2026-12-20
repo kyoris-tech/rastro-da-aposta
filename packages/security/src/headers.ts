@@ -6,9 +6,14 @@ export const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 
 export interface ContentSecurityOptions {
   turnstile?: boolean;
+  secureTransport?: boolean;
 }
 
-export function buildContentSecurityPolicy(nonce: string, isDev: boolean, { turnstile = false }: ContentSecurityOptions = {}): string {
+export function buildContentSecurityPolicy(
+  nonce: string,
+  isDev: boolean,
+  { turnstile = false, secureTransport = true }: ContentSecurityOptions = {},
+): string {
   const turnstileSource = turnstile ? ` ${TURNSTILE_ORIGIN}` : '';
   return [
     "default-src 'self'",
@@ -22,7 +27,7 @@ export function buildContentSecurityPolicy(nonce: string, isDev: boolean, { turn
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
-    'upgrade-insecure-requests',
+    ...(secureTransport ? ['upgrade-insecure-requests'] : []),
   ].join('; ');
 }
 
@@ -41,7 +46,9 @@ export function isCrossSiteMutation(method: string, headers: Headers, origin: st
   }
   const fetchSite = headers.get('sec-fetch-site');
   const requestOrigin = headers.get('origin');
-  return Boolean((fetchSite && fetchSite !== 'same-origin') || (requestOrigin && requestOrigin !== origin));
+  return Boolean(
+    (fetchSite && fetchSite !== 'same-origin') || (requestOrigin && requestOrigin !== origin),
+  );
 }
 
 export const ADMIN_SECURITY_HEADERS: Readonly<Record<string, string>> = {

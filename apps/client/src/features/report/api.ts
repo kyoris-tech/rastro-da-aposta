@@ -1,4 +1,4 @@
-import type { SaveReportDraftInput } from '@rastro/contracts';
+import { ReportRegistrationResult, type SaveReportDraftInput } from '@rastro/contracts';
 import type { SaveOutcome } from './types';
 
 export const REPORTS_ENDPOINT = '/api/bff/reports';
@@ -14,13 +14,16 @@ export async function saveReportDraft(input: SaveReportDraftInput): Promise<Save
       body: JSON.stringify(input),
     });
     if (response.ok) {
-      return 'saved';
+      const registration = ReportRegistrationResult.safeParse(await response.json());
+      return registration.success
+        ? { kind: 'saved', registration: registration.data }
+        : { kind: 'error' };
     }
     if (response.status === HTTP_FORBIDDEN) {
-      return 'human-check-failed';
+      return { kind: 'human-check-failed' };
     }
-    return response.status === HTTP_TOO_MANY_REQUESTS ? 'rate-limited' : 'error';
+    return { kind: response.status === HTTP_TOO_MANY_REQUESTS ? 'rate-limited' : 'error' };
   } catch {
-    return 'error';
+    return { kind: 'error' };
   }
 }

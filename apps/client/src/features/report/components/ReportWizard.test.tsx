@@ -33,6 +33,18 @@ function installTurnstile() {
   return render;
 }
 
+async function confirmAndRegister(user: ReturnType<typeof renderWizard>['user']) {
+  await user.click(
+    screen.getByRole('checkbox', { name: /Confirmo que as informações são verdadeiras/ }),
+  );
+  await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
+  await screen.findByRole('heading', { name: 'Enviar' });
+  const close = screen.queryByRole('button', { name: 'Guardei, continuar' });
+  if (close) {
+    await user.click(close);
+  }
+}
+
 async function reachReview(user: ReturnType<typeof renderWizard>['user']) {
   await user.click(screen.getByRole('button', { name: 'Continuar' }));
   await user.type(screen.getByLabelText('Código 1'), 'EXEMPLO50');
@@ -40,11 +52,19 @@ async function reachReview(user: ReturnType<typeof renderWizard>['user']) {
 }
 
 const fetchMock = vi.fn<typeof fetch>();
+const PROTOCOL = 'RP-7K2M-9QXD';
+const ACCESS_CODE = 'ABCD-EFGH-JKMN';
 
 beforeEach(() => {
-  fetchMock.mockResolvedValue(
-    Response.json({ id: crypto.randomUUID(), status: 'READY_FOR_REVIEW' }),
-  );
+  let registrations = 0;
+  fetchMock.mockImplementation(async () => {
+    registrations += 1;
+    return Response.json(
+      registrations === 1
+        ? { protocol: PROTOCOL, accessCode: ACCESS_CODE }
+        : { protocol: PROTOCOL },
+    );
+  });
   vi.stubGlobal('fetch', fetchMock);
 });
 
@@ -144,8 +164,10 @@ describe('ReportWizard', () => {
     await user.type(screen.getByLabelText('Link 1'), 'HTTPS://Casa-Exemplo.BET/?ref=abc#topo');
     await user.type(screen.getByLabelText('Código 1'), 'EXEMPLO50');
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    await confirmAndRegister(user);
 
-    expect(screen.getByRole('heading', { name: 'Revisar e enviar' })).toHaveFocus();
+    expect(screen.getByRole('heading', { name: 'Enviar' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: /Registrada, ver protocolo/ })).toBeInTheDocument();
     const summary = screen.getByRole('list', { name: 'Resumo da denúncia' });
     expect(within(summary).getByText('@perfil.exemplo · Instagram')).toBeInTheDocument();
     expect(within(summary).getByText('1 link')).toBeInTheDocument();
@@ -174,6 +196,7 @@ describe('ReportWizard', () => {
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
     await user.type(screen.getByLabelText('Código 1'), 'EXEMPLO50');
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    await confirmAndRegister(user);
 
     const government = screen.getByRole('region', { name: 'Fala.BR — Ministério da Fazenda' });
     await user.click(within(government).getByRole('button', { name: 'Copiar texto' }));
@@ -187,6 +210,7 @@ describe('ReportWizard', () => {
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
     await user.type(screen.getByLabelText('Link 1'), 'https://casa-exemplo.bet');
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    await confirmAndRegister(user);
 
     const picker = screen.getByRole('region', { name: 'Denunciar na plataforma' });
     expect(within(picker).getByRole('radio', { name: 'Instagram' })).not.toBeChecked();
@@ -203,6 +227,7 @@ describe('ReportWizard', () => {
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
     await user.type(screen.getByLabelText('Link 1'), 'https://casa-exemplo.bet');
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    await confirmAndRegister(user);
 
     expect(
       screen.getByRole('region', { name: 'Denunciar nas lojas de aplicativos' }),
@@ -217,41 +242,10 @@ describe('ReportWizard', () => {
     await user.click(screen.getByRole('button', { name: 'Adicionar outro código' }));
     await user.type(screen.getByLabelText('Código 2'), 'BONUS10');
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
-    await user.click(screen.getByRole('button', { name: 'Editar perfil, link e código' }));
+    await user.click(screen.getByRole('button', { name: 'Editar perfil, links e códigos' }));
 
     expect(screen.getByLabelText('Código 1')).toHaveValue('EXEMPLO50');
     expect(screen.getByLabelText('Código 2')).toHaveValue('BONUS10');
-  });
-
-  it('registra a denúncia ao chegar na revisão e atualiza o mesmo registro depois de editar', async () => {
-    const { user } = renderWizard('divulgacao-perfil');
-    await user.click(screen.getByRole('button', { name: 'Continuar' }));
-    await user.type(screen.getByLabelText('Código 1'), 'EXEMPLO50');
-    await user.click(screen.getByRole('button', { name: 'Continuar' }));
-    expect(await screen.findByText('Registrada no Rastro')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Editar perfil, link e código' }));
-    await user.clear(screen.getByLabelText('Código 1'));
-    await user.type(screen.getByLabelText('Código 1'), 'OUTRO10');
-    await user.click(screen.getByRole('button', { name: 'Continuar' }));
-    await screen.findByText('Registrada no Rastro');
-
-    const bodies = registeredBodies();
-    expect(bodies).toHaveLength(2);
-    expect(bodies[1]?.clientRef).toBe(bodies[0]?.clientRef);
-    expect(bodies[1]?.targets.promoCodes).toEqual(['OUTRO10']);
-  });
-
-  it('avisa quando não conseguiu registrar e deixa tentar de novo', async () => {
-    fetchMock.mockResolvedValueOnce(new Response(null, { status: 502 }));
-    const { user } = renderWizard('divulgacao-perfil');
-    await user.click(screen.getByRole('button', { name: 'Continuar' }));
-    await user.type(screen.getByLabelText('Código 1'), 'EXEMPLO50');
-    await user.click(screen.getByRole('button', { name: 'Continuar' }));
-
-    expect(await screen.findByText('Não foi possível registrar.')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Tentar de novo' }));
-    expect(await screen.findByText('Registrada no Rastro')).toBeInTheDocument();
   });
 
   it('abre o Fala.BR direto na denúncia e já copia o texto', async () => {
@@ -259,6 +253,7 @@ describe('ReportWizard', () => {
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
     await user.type(screen.getByLabelText('Código 1'), 'EXEMPLO50');
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    await confirmAndRegister(user);
 
     const government = screen.getByRole('region', { name: 'Fala.BR — Ministério da Fazenda' });
     const open = within(government).getByRole('link', { name: /Abrir Fala\.BR/ });
@@ -267,11 +262,103 @@ describe('ReportWizard', () => {
     expect(await navigator.clipboard.readText()).toContain('EXEMPLO50');
   });
 
+  it('não grava nada só por chegar na revisão; grava ao confirmar e atualiza o mesmo registro', async () => {
+    const { user } = renderWizard('divulgacao-perfil');
+    await reachReview(user);
+    expect(screen.getByRole('heading', { name: 'Revise sua denúncia' })).toHaveFocus();
+    expect(registeredBodies()).toHaveLength(0);
+
+    await user.type(
+      screen.getByLabelText('Conte com suas palavras (opcional)'),
+      'Vi no story ontem à noite.',
+    );
+    expect(
+      (screen.getByLabelText('Texto que será enviado ao órgão público') as HTMLTextAreaElement)
+        .value,
+    ).toContain('Relato: Vi no story ontem à noite.');
+    await confirmAndRegister(user);
+
+    await user.click(screen.getByRole('button', { name: 'Editar perfil, link e código' }));
+    await user.clear(screen.getByLabelText('Código 1'));
+    await user.type(screen.getByLabelText('Código 1'), 'OUTRO10');
+    await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    expect(screen.getByLabelText('Conte com suas palavras (opcional)')).toHaveValue(
+      'Vi no story ontem à noite.',
+    );
+    await confirmAndRegister(user);
+
+    const bodies = registeredBodies();
+    expect(bodies).toHaveLength(2);
+    expect(bodies[1]?.clientRef).toBe(bodies[0]?.clientRef);
+    expect(bodies[1]?.targets.promoCodes).toEqual(['OUTRO10']);
+    expect(bodies[0]).toMatchObject({ narrative: 'Vi no story ontem à noite.', confirmed: true });
+  });
+
+  it('exige a confirmação antes de registrar', async () => {
+    const { user } = renderWizard('divulgacao-perfil');
+    await reachReview(user);
+    await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
+    expect(screen.getByRole('checkbox', { name: /Confirmo/ })).toHaveAccessibleDescription(
+      'Marque a confirmação para registrar a denúncia.',
+    );
+    expect(registeredBodies()).toHaveLength(0);
+  });
+
+  it('avisa quando não conseguiu registrar e deixa tentar de novo na mesma tela', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 502 }));
+    const { user } = renderWizard('divulgacao-perfil');
+    await reachReview(user);
+    await user.click(screen.getByRole('checkbox', { name: /Confirmo/ }));
+    await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
+    expect(
+      await screen.findByText('Não foi possível registrar agora. Tente de novo em instantes.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Revise sua denúncia' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
+    expect(await screen.findByRole('heading', { name: 'Enviar' })).toBeInTheDocument();
+  });
+
+  it('mostra protocolo e código num modal e coloca o protocolo no texto', async () => {
+    const { user } = renderWizard('divulgacao-perfil');
+    await reachReview(user);
+    await user.selectOptions(screen.getByLabelText('Formato (opcional)'), 'STORY');
+    await user.type(screen.getByLabelText('Quando viu (opcional)'), '2026-12-18');
+    await user.click(screen.getByRole('checkbox', { name: /Confirmo/ }));
+    await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
+
+    const dialog = await screen.findByRole('dialog', { name: 'Denúncia registrada' });
+    expect(within(dialog).getByText(PROTOCOL)).toBeInTheDocument();
+    expect(within(dialog).getByText(ACCESS_CODE)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Guardei, continuar' }));
+
+    expect(registeredBodies()[0]).toMatchObject({ format: 'STORY', observedAt: '2026-12-18' });
+    const texts = screen
+      .getAllByRole('textbox', { hidden: true })
+      .map((element) => (element as HTMLTextAreaElement).value)
+      .join('\n');
+    expect(texts).toContain(`Protocolo no Rastro da Aposta: ${PROTOCOL}`);
+    expect(texts).toContain('Formato: Story');
+    expect(texts).toContain('Visto em: 18/12/2026');
+
+    await user.click(screen.getByRole('button', { name: new RegExp(PROTOCOL) }));
+    expect(await screen.findByRole('dialog', { name: 'Denúncia registrada' })).toBeInTheDocument();
+  });
+
+  it('não fica preso na verificação quando o site está sem a chave do Turnstile', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 403 }));
+    const { user } = renderWizard('divulgacao-perfil', null);
+    await reachReview(user);
+    await user.click(screen.getByRole('checkbox', { name: /Confirmo/ }));
+    await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
+    expect(await screen.findByText(/A verificação contra robôs não carregou/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Confirmar e registrar' })).toBeEnabled();
+  });
+
   it('só registra depois do Turnstile e não pede de novo ao editar', async () => {
     const render = installTurnstile();
     const { user } = renderWizard('divulgacao-perfil', 'site-key-teste');
     await reachReview(user);
-    expect(await screen.findByText('Registrada no Rastro')).toBeInTheDocument();
+    await confirmAndRegister(user);
     expect(render).toHaveBeenCalledWith(
       expect.any(HTMLElement),
       expect.objectContaining({ sitekey: 'site-key-teste', action: 'report' }),
@@ -279,7 +366,7 @@ describe('ReportWizard', () => {
 
     await user.click(screen.getByRole('button', { name: 'Editar perfil, link e código' }));
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
-    await screen.findByText('Registrada no Rastro');
+    await confirmAndRegister(user);
 
     const bodies = registeredBodies();
     expect(bodies).toHaveLength(2);
@@ -293,18 +380,37 @@ describe('ReportWizard', () => {
     fetchMock.mockResolvedValueOnce(new Response(null, { status: 403 }));
     const { user } = renderWizard('divulgacao-perfil', 'site-key-teste');
     await reachReview(user);
-    expect(await screen.findByText('Registrada no Rastro')).toBeInTheDocument();
+    await confirmAndRegister(user);
     expect(render).toHaveBeenCalledTimes(2);
     expect(registeredBodies().map((body) => body.turnstileToken)).toEqual(['token-1', 'token-2']);
+  });
+
+  it('para de tentar sozinho se a verificação continuar falhando', async () => {
+    const render = installTurnstile();
+    fetchMock.mockResolvedValue(new Response(null, { status: 403 }));
+    const { user } = renderWizard('divulgacao-perfil', 'site-key-teste');
+    await reachReview(user);
+    await user.click(screen.getByRole('checkbox', { name: /Confirmo/ }));
+    await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
+    expect(
+      await screen.findByText(
+        'Não foi possível registrar agora. Tente de novo em instantes.',
+        {},
+        { timeout: 4000 },
+      ),
+    ).toBeInTheDocument();
+    expect(registeredBodies()).toHaveLength(2);
+    expect(render).toHaveBeenCalledTimes(3);
   });
 
   it('avisa quando passou do limite de envios', async () => {
     fetchMock.mockResolvedValueOnce(new Response(null, { status: 429 }));
     const { user } = renderWizard('divulgacao-perfil');
     await reachReview(user);
+    await user.click(screen.getByRole('checkbox', { name: /Confirmo/ }));
+    await user.click(screen.getByRole('button', { name: 'Confirmar e registrar' }));
     expect(
       await screen.findByText('Muitas denúncias seguidas. Tente de novo em alguns minutos.'),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeInTheDocument();
   });
 });

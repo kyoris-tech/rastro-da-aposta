@@ -1,3 +1,5 @@
+export { FORMAT_LABELS, REPORT_TEXT } from '@rastro/report-text';
+
 export const REPORT_LABELS = {
   eyebrow: 'Nova denúncia',
   title: 'Fazer uma denúncia',
@@ -11,7 +13,7 @@ export const REPORT_LABELS = {
 
 export const STEP_LABELS = {
   navigation: 'Etapas da denúncia',
-  items: ['O que você viu', 'Perfil, link e código', 'Revisar e enviar'],
+  items: ['O que você viu', 'Perfil, link e código', 'Revisar', 'Enviar'],
   current: (position: number, total: number) => `Etapa ${position} de ${total}`,
 } as const;
 
@@ -88,24 +90,54 @@ export const TARGETS_ERRORS = {
   summary: 'Corrija os campos destacados para continuar.',
 } as const;
 
+export const REVIEW_LABELS = {
+  title: 'Revise sua denúncia',
+  lead: 'Confira tudo antes de registrar. Depois você escolhe para onde mandar.',
+  summaryTitle: 'Resumo',
+  category: 'O que você viu',
+  profile: 'Perfil',
+  links: 'Links',
+  promoCodes: 'Códigos',
+  none: 'Não informado',
+  edit: 'Editar',
+  editCategory: 'Editar categoria',
+  editTargets: 'Editar perfil, links e códigos',
+  narrative: 'Conte com suas palavras (opcional)',
+  narrativeHint: 'Onde e quando viu. Sem dados pessoais seus ou de terceiros.',
+  narrativeCount: (used: number, max: number) => `${used} de ${max} caracteres`,
+  format: 'Formato (opcional)',
+  formatPlaceholder: 'Escolha',
+  observedAt: 'Quando viu (opcional)',
+  prints: 'Prints',
+  printsSoon: 'Em breve você poderá anexar prints aqui. Por enquanto, guarde-os no seu celular.',
+  textTitle: 'Texto da denúncia',
+  textLabel: 'Texto que será enviado ao órgão público',
+  confirm: 'Confirmo que as informações são verdadeiras, até onde sei, e que li os termos de uso.',
+  confirmRequired: 'Marque a confirmação para registrar a denúncia.',
+  submit: 'Confirmar e registrar',
+  status: {
+    idle: '',
+    verifying: 'Confirmando que você não é um robô…',
+    saving: 'Registrando…',
+    'rate-limited': 'Muitas denúncias seguidas. Tente de novo em alguns minutos.',
+    'check-unavailable':
+      'A verificação contra robôs não carregou. Recarregue a página e tente de novo; se continuar, fale com a gente.',
+    error: 'Não foi possível registrar agora. Tente de novo em instantes.',
+  },
+} as const;
+
 export const SEND_LABELS = {
-  title: 'Revisar e enviar',
+  title: 'Enviar',
   lead: 'Mande para a plataforma e para o órgão público. Você abre o canal oficial e cola o texto pronto.',
+  registered: 'Registrada',
+  reportProtocol: 'Informar protocolo',
   summaryLabel: 'Resumo da denúncia',
   category: 'O que você viu',
   profile: 'Perfil',
   links: (count: number) => (count === 1 ? '1 link' : `${count} links`),
   promoCodes: (count: number) => (count === 1 ? '1 código' : `${count} códigos`),
-  editCategory: 'Editar o que você viu',
+  editCategory: 'Editar categoria',
   humanCheck: 'Verificação contra robôs',
-  registration: {
-    verifying: 'Confirmando que você não é um robô…',
-    'rate-limited': 'Muitas denúncias seguidas. Tente de novo em alguns minutos.',
-    saving: 'Registrando…',
-    saved: 'Registrada no Rastro',
-    error: 'Não foi possível registrar.',
-    retry: 'Tentar de novo',
-  },
   editTargets: 'Editar perfil, link e código',
   platformEyebrow: 'Direto na plataforma',
   platformTitle: (name: string) => `Denunciar no ${name}`,
@@ -131,18 +163,26 @@ export const SEND_LABELS = {
   copyOnOpenHint: 'Ao abrir, o texto já vai copiado.',
 } as const;
 
-export const REPORT_TEXT = {
-  signature: 'Denúncia organizada com o Rastro da Aposta (rastrodaaposta.com.br).',
-  platformGreeting: (name: string) => `Olá, equipe do ${name}.`,
-  platformIntro: 'Quero denunciar publicidade de apostas encontrada na plataforma.',
-  platformRequest:
-    'Peço que o conteúdo seja analisado e removido, conforme as regras da plataforma e a lei brasileira.',
-  governmentSubject: (category: string) => `Assunto: publicidade de apostas — ${category}`,
-  governmentIntro: 'Venho registrar denúncia de publicidade de apostas.',
-  governmentRequest: 'Solicito a apuração dos fatos e as providências cabíveis.',
-  profile: 'Perfil',
-  links: 'Links divulgados',
-  promoCodes: 'Códigos promocionais',
-  legalBasis: 'Regra vigente',
-  emailSubject: 'Denúncia de publicidade de apostas',
+
+
+export const PROTOCOL_DIALOG_LABELS = {
+  title: 'Denúncia registrada',
+  lead: 'Guarde estes dados. Eles são a única forma de voltar e atualizar esta denúncia.',
+  protocol: 'Protocolo',
+  accessCode: 'Código de acesso',
+  accessCodeOnce: 'O código aparece só agora. Anote, tire print ou salve no gerenciador de senhas.',
+  copyAll: 'Copiar protocolo e código',
+  copied: 'Copiado',
+  copyError: 'Não deu para copiar. Anote à mão.',
+  nextTitle: 'E depois de enviar?',
+  next: [
+    'O protocolo já vai no texto, para o órgão saber que a denúncia é a mesma.',
+    'Quando o Fala.BR ou a plataforma te der um número, volte em Acompanhar com este protocolo e informe.',
+    'Assim conseguimos cobrar as autoridades e mandar denúncias parecidas juntas.',
+  ],
+  close: 'Guardei, continuar',
+  clipboard: (protocol: string, accessCode?: string) =>
+    accessCode
+      ? `Rastro da Aposta\nProtocolo: ${protocol}\nCódigo de acesso: ${accessCode}`
+      : `Rastro da Aposta\nProtocolo: ${protocol}`,
 } as const;

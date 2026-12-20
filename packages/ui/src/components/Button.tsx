@@ -2,7 +2,7 @@ import { memo, type ButtonHTMLAttributes } from 'react';
 import { cn } from '../lib/cn.js';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'inverse';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 export type ButtonShape = 'rounded' | 'pill';
 
 export interface ButtonStyleOptions {
@@ -24,6 +24,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
+  xs: 'min-h-9 px-3.5 text-sm',
   sm: 'min-h-target px-5 text-sm',
   md: 'min-h-target px-5 text-base',
   lg: 'min-h-target-lg px-6 text-base',

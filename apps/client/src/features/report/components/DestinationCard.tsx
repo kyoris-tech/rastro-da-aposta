@@ -14,6 +14,7 @@ export interface DestinationCardProps {
   links: PlatformChannelLink[];
   primaryLink?: boolean;
   children?: ReactNode;
+  extraAction?: ReactNode;
   footer?: ReactNode;
   style?: CSSProperties;
 }
@@ -26,6 +27,7 @@ function DestinationCardComponent({
   links,
   primaryLink = false,
   children,
+  extraAction,
   footer,
   style,
 }: DestinationCardProps) {
@@ -65,6 +67,7 @@ function DestinationCardComponent({
           />
         ))}
         <CopyTextButton text={text} variant={primaryLink ? 'secondary' : 'primary'} />
+        {extraAction}
       </div>
       <p className="m-0 mt-1.5 text-xs text-muted">{SEND_LABELS.copyOnOpenHint}</p>
       <TextPreview text={text} label={title} />

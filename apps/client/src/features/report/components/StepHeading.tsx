@@ -10,6 +10,7 @@ export interface StepHeadingProps {
   lead?: string;
   autoFocus?: boolean;
   hideLeadOnMobile?: boolean;
+  hideLeadOnShortScreens?: boolean;
 }
 
 function StepHeadingComponent({
@@ -18,6 +19,7 @@ function StepHeadingComponent({
   lead,
   autoFocus = true,
   hideLeadOnMobile = false,
+  hideLeadOnShortScreens = false,
 }: StepHeadingProps) {
   const ref = useFocusOnMount<HTMLHeadingElement>(autoFocus);
 
@@ -36,6 +38,7 @@ function StepHeadingComponent({
           className={cn(
             'm-0 mt-1 text-[15px] leading-snug text-muted sm:text-base',
             hideLeadOnMobile && 'max-sm:sr-only',
+            hideLeadOnShortScreens && '[@media(max-height:760px)]:sr-only',
           )}
         >
           {lead}

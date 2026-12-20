@@ -1,46 +1,70 @@
-import Link from 'next/link';
-import type { AdminReportListResponse, ReportStatus } from '@rastro/contracts';
-import { AdminHeader } from '@/features/modules/components/AdminHeader';
+import type { AdminProfile, AdminReportListResponse } from '@rastro/contracts';
+import { cn } from '@rastro/ui';
+import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
+import { AdminShell } from '@/components/layout/AdminShell';
 import { REPORTS_LABELS } from '../labels';
 import { pageCount } from '../lib/format';
+import type { ReportListParams } from '../types';
 import { Pagination } from './Pagination';
+import { ReportSearch } from './ReportSearch';
 import { ReportsTable } from './ReportsTable';
 import { StatusFilter } from './StatusFilter';
 
 export interface ReportsViewProps {
-  result: AdminReportListResponse;
-  status?: ReportStatus;
+  admin: AdminProfile;
+  result: AdminReportListResponse | undefined;
+  params: ReportListParams;
+  fetching?: boolean;
+  failed?: boolean;
 }
 
-export function ReportsView({ result, status }: ReportsViewProps) {
+const MESSAGE =
+  'm-0 rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-muted';
+
+export function ReportsView({
+  admin,
+  result,
+  params,
+  fetching = false,
+  failed = false,
+}: ReportsViewProps) {
+  const listParams = result ? { ...params, page: result.page, pageSize: result.pageSize } : params;
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <AdminHeader />
-      <div className="mt-10 flex animate-fade-up flex-col gap-6">
-        <Link href="/" className="w-fit text-sm font-medium">
-          ← {REPORTS_LABELS.back}
-        </Link>
-        <div>
-          <h1 className="m-0 font-display text-3xl font-bold">{REPORTS_LABELS.title}</h1>
-          <p className="mt-2 mb-0 max-w-2xl text-muted">{REPORTS_LABELS.lead}</p>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <StatusFilter current={status} />
-          <p className="m-0 text-sm font-medium text-muted">{REPORTS_LABELS.total(result.total)}</p>
-        </div>
-        {result.data.length > 0 ? (
+    <AdminShell admin={admin}>
+      <AdminPageHeader
+        back={{ href: '/', label: REPORTS_LABELS.back }}
+        title={REPORTS_LABELS.title}
+        aside={<ReportSearch key={params.q ?? ''} params={listParams} />}
+      />
+      <StatusFilter params={listParams} />
+      <div
+        aria-busy={fetching}
+        className={cn(
+          'mt-3 flex min-h-0 flex-1 flex-col transition-opacity',
+          fetching && 'opacity-60',
+        )}
+      >
+        {failed ? (
+          <p role="alert" className={MESSAGE}>
+            {REPORTS_LABELS.unavailable}
+          </p>
+        ) : !result ? (
+          <p className={MESSAGE}>{REPORTS_LABELS.loading}</p>
+        ) : result.data.length > 0 ? (
           <ReportsTable reports={result.data} />
         ) : (
-          <p className="m-0 rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-muted">
-            {REPORTS_LABELS.empty}
+          <p className={MESSAGE}>
+            {params.q ? REPORTS_LABELS.emptySearch(params.q) : REPORTS_LABELS.empty}
           </p>
         )}
-        <Pagination
-          page={result.page}
-          pages={pageCount(result.total, result.pageSize)}
-          status={status}
-        />
       </div>
-    </main>
+      {result ? (
+        <Pagination
+          params={listParams}
+          pages={pageCount(result.total, result.pageSize)}
+          total={result.total}
+        />
+      ) : null}
+    </AdminShell>
   );
 }

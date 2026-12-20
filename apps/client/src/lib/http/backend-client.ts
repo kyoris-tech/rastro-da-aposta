@@ -8,13 +8,14 @@ export interface BackendRequest {
   method?: BackendMethod;
   body?: unknown;
   clientIp?: string | null;
+  headers?: Record<string, string>;
 }
 
 export const CLIENT_IP_HEADER = 'x-rastro-client-ip';
 
 export async function backendFetch(
   path: string,
-  { method = 'GET', body, clientIp }: BackendRequest = {},
+  { method = 'GET', body, clientIp, headers }: BackendRequest = {},
 ): Promise<Response> {
   const env = getServerEnv();
   const payload = body === undefined ? undefined : JSON.stringify(body);
@@ -34,6 +35,7 @@ export async function backendFetch(
       ...signature,
       ...(payload ? { 'content-type': 'application/json' } : {}),
       ...(clientIp ? { [CLIENT_IP_HEADER]: clientIp } : {}),
+      ...headers,
     },
   });
 }

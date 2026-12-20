@@ -9,6 +9,7 @@ import type {
 } from '@rastro/contracts';
 import { Button } from '@rastro/ui';
 import { SEND_LABELS } from '../labels';
+import type { ReportTextExtras } from '../types';
 import { buildReportText } from '../lib/build-report-text';
 import { initialChannel } from '../lib/select-channels';
 import { DestinationCard } from './DestinationCard';
@@ -19,6 +20,7 @@ import { PlatformPicker } from './PlatformPicker';
 export interface PlatformDestinationProps {
   channels: PlatformChannelResponse[];
   targets: ReportTargetsInput;
+  extras?: ReportTextExtras;
   categoryName: string;
   rule: LegalRuleResponse | null;
   style?: CSSProperties;
@@ -27,6 +29,7 @@ export interface PlatformDestinationProps {
 function PlatformDestinationComponent({
   channels,
   targets,
+  extras,
   categoryName,
   rule,
   style,
@@ -48,8 +51,9 @@ function PlatformDestinationComponent({
         targets,
         rule,
         platformName: channel?.name,
+        extras,
       }),
-    [categoryName, targets, rule, channel],
+    [categoryName, targets, rule, channel, extras],
   );
   const canSwitch = channels.length > 1;
   const picker =

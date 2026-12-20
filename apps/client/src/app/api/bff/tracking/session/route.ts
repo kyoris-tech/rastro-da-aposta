@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
-import { TrackingSessionInput } from '@rastro/contracts';
+import { TrackingSessionInput, TrackingSessionResponse } from '@rastro/contracts';
 import { backendUnavailable, invalidInput } from '@/lib/http/bff-response';
 import { backendFetch } from '@/lib/http/backend-client';
 import { clientIpFrom } from '@/lib/http/client-ip';
+import { attachTrackingSession } from '@/lib/http/tracking-session';
 
 export async function POST(request: Request) {
   const body: unknown = await request.json().catch(() => null);
@@ -17,7 +18,17 @@ export async function POST(request: Request) {
       body: parsed.data,
       clientIp: clientIpFrom(request.headers),
     });
-    return NextResponse.json({ ok: response.ok }, { status: response.status });
+    if (!response.ok) {
+      return NextResponse.json({ ok: false }, { status: response.status });
+    }
+    const session = TrackingSessionResponse.safeParse(await response.json());
+    return session.success
+      ? attachTrackingSession(
+          NextResponse.json({ ok: true }),
+          session.data.token,
+          session.data.expiresAt,
+        )
+      : backendUnavailable();
   } catch {
     return backendUnavailable();
   }

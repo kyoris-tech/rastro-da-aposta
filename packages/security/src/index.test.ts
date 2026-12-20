@@ -29,13 +29,24 @@ describe('assinatura HMAC', () => {
 
   it('recusa chave desconhecida', () => {
     const headers = signRequest({ ...base, keyId: 'outro', secret: secrets.client });
-    expect(verifyRequest({ ...base, headers, secrets })).toEqual({ ok: false, reason: 'unknown_key' });
+    expect(verifyRequest({ ...base, headers, secrets })).toEqual({
+      ok: false,
+      reason: 'unknown_key',
+    });
   });
 
   it('recusa assinatura fora da janela de tempo', () => {
     const now = 1_800_000_000;
-    const headers = signRequest({ ...base, keyId: 'client', secret: secrets.client, timestamp: now - 600 });
-    expect(verifyRequest({ ...base, headers, secrets, now })).toEqual({ ok: false, reason: 'expired' });
+    const headers = signRequest({
+      ...base,
+      keyId: 'client',
+      secret: secrets.client,
+      timestamp: now - 600,
+    });
+    expect(verifyRequest({ ...base, headers, secrets, now })).toEqual({
+      ok: false,
+      reason: 'expired',
+    });
   });
 
   it('recusa corpo alterado', () => {
@@ -52,12 +63,21 @@ describe('assinatura HMAC', () => {
 
   it('recusa assinatura feita com o segredo de outra chave', () => {
     const headers = signRequest({ ...base, keyId: 'admin', secret: secrets.client });
-    expect(verifyRequest({ ...base, headers, secrets })).toEqual({ ok: false, reason: 'bad_signature' });
+    expect(verifyRequest({ ...base, headers, secrets })).toEqual({
+      ok: false,
+      reason: 'bad_signature',
+    });
   });
 
   it('recusa assinatura malformada sem lançar erro', () => {
-    const headers = { ...signRequest({ ...base, keyId: 'client', secret: secrets.client }), [HEADER_SIGNATURE]: 'xyz' };
-    expect(verifyRequest({ ...base, headers, secrets })).toEqual({ ok: false, reason: 'bad_signature' });
+    const headers = {
+      ...signRequest({ ...base, keyId: 'client', secret: secrets.client }),
+      [HEADER_SIGNATURE]: 'xyz',
+    };
+    expect(verifyRequest({ ...base, headers, secrets })).toEqual({
+      ok: false,
+      reason: 'bad_signature',
+    });
   });
 
   it('exige segredo com pelo menos 32 caracteres', () => {
@@ -76,6 +96,8 @@ describe('vetor de teste compartilhado', () => {
       timestamp: 1798000000,
       nonce: '00000000-0000-4000-8000-000000000000',
     });
-    expect(headers[HEADER_SIGNATURE]).toBe('6f689957c44909204cd6b831313f18bba4e4ddf21f298015e6aec81385adc467');
+    expect(headers[HEADER_SIGNATURE]).toBe(
+      '6f689957c44909204cd6b831313f18bba4e4ddf21f298015e6aec81385adc467',
+    );
   });
 });

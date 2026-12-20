@@ -2,3 +2,10 @@
 @import '@rastro/ui/tokens.css';
 @import '@rastro/ui/theme.css';
 @import '@rastro/ui/base.css';
+
+@utility scroll-area {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rastro-color-border) transparent;
+}

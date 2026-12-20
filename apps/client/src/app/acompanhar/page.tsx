@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import { ComingSoonView } from '@/features/coming-soon/components/ComingSoonView';
-import { COMING_SOON_PAGES } from '@/features/coming-soon/labels';
+import { TrackingView } from '@/features/tracking/components/TrackingView';
+import { TRACKING_VIEW_LABELS } from '@/features/tracking/labels';
 
-const CONTENT = COMING_SOON_PAGES.tracking;
-
-export const metadata: Metadata = { title: CONTENT.title };
+export const metadata: Metadata = { title: TRACKING_VIEW_LABELS.loginTitle };
 
 export default function Page() {
-  return <ComingSoonView content={CONTENT} />;
+  return <TrackingView />;
 }

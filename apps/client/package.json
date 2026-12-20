@@ -16,6 +16,7 @@
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/schibsted-grotesk": "^5.3.1",
     "@rastro/contracts": "workspace:*",
+    "@rastro/report-text": "workspace:*",
     "@rastro/security": "workspace:*",
     "@rastro/ui": "workspace:*",
     "next": "16.5.3",

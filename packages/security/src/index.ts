@@ -104,7 +104,10 @@ export function verifyRequest(input: VerifyInput): VerifyResult {
     return { ok: false, reason: 'expired' };
   }
 
-  const expected = hmac(secret, canonicalString(input.method, input.path, timestamp, nonce, input.body));
+  const expected = hmac(
+    secret,
+    canonicalString(input.method, input.path, timestamp, nonce, input.body),
+  );
   const a = Buffer.from(expected, 'hex');
   const b = Buffer.from(signature, 'hex');
   if (a.length !== b.length || !timingSafeEqual(a, b)) {
