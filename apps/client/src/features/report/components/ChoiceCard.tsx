@@ -60,10 +60,12 @@ function ChoiceCardComponent({
         </span>
       ) : null}
       <span className={cn('min-w-0', layout === 'row' && 'flex flex-wrap items-baseline gap-x-2')}>
-        <span className="block leading-snug font-semibold text-ink">{title}</span>
+        <span className="block text-sm leading-snug font-semibold text-ink sm:text-base">
+          {title}
+        </span>
         <span
           className={cn(
-            'text-sm leading-snug text-muted',
+            'text-xs leading-snug text-muted sm:text-sm',
             layout === 'tile' ? 'mt-1 line-clamp-2' : 'block max-sm:hidden',
           )}
         >

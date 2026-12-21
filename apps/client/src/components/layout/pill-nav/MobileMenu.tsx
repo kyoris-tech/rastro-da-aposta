@@ -22,7 +22,7 @@ function MobileMenuComponent({ open, items, activeId, onNavigate, onClose }: Mob
     <div
       id={MOBILE_MENU_ID}
       className={cn(
-        'absolute top-full mt-3 w-[min(100%,20rem)] origin-top rounded-3xl border border-border bg-surface p-3 shadow-panel transition-[opacity,transform,visibility] duration-250 ease-out-soft lg:hidden',
+        'absolute top-full mt-3 w-[calc(100vw-2rem)] max-w-xs origin-top rounded-3xl border border-border bg-surface p-2.5 shadow-panel transition-[opacity,transform,visibility] duration-250 ease-out-soft lg:hidden',
         open
           ? 'visible translate-y-0 scale-100 opacity-100'
           : 'invisible -translate-y-2 scale-95 opacity-0',
@@ -39,7 +39,7 @@ function MobileMenuComponent({ open, items, activeId, onNavigate, onClose }: Mob
                   onClick={(event) => onNavigate(event, item.href)}
                   aria-current={active ? 'location' : undefined}
                   className={cn(
-                    'block rounded-2xl px-4 py-3 text-base font-medium no-underline',
+                    'block rounded-2xl px-3.5 py-2.5 text-sm font-medium no-underline',
                     active
                       ? 'bg-primary text-on-primary hover:text-on-primary'
                       : 'text-ink hover:bg-surface-2 hover:text-ink',
@@ -54,7 +54,7 @@ function MobileMenuComponent({ open, items, activeId, onNavigate, onClose }: Mob
       </nav>
       <div className="mt-3 flex items-center gap-2 border-t border-border pt-3">
         <ThemeToggle variant="ghost" />
-        <ReportCta onClick={onClose} className="flex-1" />
+        <ReportCta onClick={onClose} className="min-w-0 !flex-1" />
       </div>
     </div>
   );
