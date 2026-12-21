@@ -74,7 +74,7 @@ export function PillNav() {
           <DesktopNav items={MAIN_NAV} activeId={activeId} onNavigate={onNavigate} />
 
           <span
-            className="min-w-0 flex-1 truncate px-1 text-sm font-semibold text-ink lg:hidden"
+            className="min-w-0 flex-1 truncate px-1 text-[13px] font-semibold text-ink lg:hidden"
             aria-hidden="true"
           >
             {activeLabel}
