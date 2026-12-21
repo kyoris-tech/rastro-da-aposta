@@ -29,14 +29,14 @@ function StepHeadingComponent({
         ref={ref}
         id={id}
         tabIndex={-1}
-        className="m-0 text-[22px] leading-tight font-bold tracking-tight outline-none sm:text-2xl"
+        className="m-0 text-xl leading-tight font-bold tracking-tight outline-none sm:text-2xl"
       >
         {title}
       </h2>
       {lead ? (
         <p
           className={cn(
-            'm-0 mt-1 text-[15px] leading-snug text-muted sm:text-base',
+            'm-0 mt-1 text-sm leading-snug text-muted sm:text-base',
             hideLeadOnMobile && 'max-sm:sr-only',
             hideLeadOnShortScreens && '[@media(max-height:760px)]:sr-only',
           )}
