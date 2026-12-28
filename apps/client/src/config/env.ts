@@ -31,6 +31,9 @@ export function getServerEnv(): ServerEnv {
 }
 
 export function getTurnstileSiteKey(): string | null {
+  if (process.env.TURNSTILE_DISABLED === 'true') {
+    return null;
+  }
   const siteKey = process.env.TURNSTILE_SITE_KEY?.trim();
   if (!siteKey && process.env.NODE_ENV === 'production') {
     throw new Error('Variável de ambiente ausente: TURNSTILE_SITE_KEY');
